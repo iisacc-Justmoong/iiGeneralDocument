@@ -5,15 +5,13 @@ are open source; full license texts are installed under
 `share/licenses/iiGeneralDocument`. Qt is absent from the version-0.4 dependency
 graph, including the full document target and its Native provider.
 
-| Dependency | Version | License | Use |
-| --- | --- | --- | --- |
-| QPDF | 12.3.2 | Apache-2.0 (upstream notices also include Artistic-2.0) | PDF interpretation/transformation |
-| zlib | 1.3.1 | zlib | PDF/ZIP compression |
-| libjpeg-turbo | 3.2.0 | IJG, BSD-style, zlib | PDF DCT streams |
-| libzip | 1.11.4 | BSD-3-Clause | DOCX/ODT ZIP packages |
-| pugixml | 1.16 | MIT | Private Word XML codec |
-| nlohmann/json | 3.12.0 | MIT | Private JSON persistence |
-| utf8proc (Native provider) | 2.11.3 | MIT plus Unicode data terms | Author Unicode normalization |
+- Dependency: QPDF; Version: 12.3.2; License: Apache-2.0 (upstream notices also include Artistic-2.0); Use: PDF interpretation/transformation
+- Dependency: zlib; Version: 1.3.1; License: zlib; Use: PDF/ZIP compression
+- Dependency: libjpeg-turbo; Version: 3.2.0; License: IJG, BSD-style, zlib; Use: PDF DCT streams
+- Dependency: libzip; Version: 1.11.4; License: BSD-3-Clause; Use: DOCX/ODT ZIP packages
+- Dependency: pugixml; Version: 1.16; License: MIT; Use: Private Word XML codec
+- Dependency: nlohmann/json; Version: 3.12.0; License: MIT; Use: Private JSON persistence
+- Dependency: utf8proc (Native provider); Version: 2.11.3; License: MIT plus Unicode data terms; Use: Author Unicode normalization
 
 QPDF, zlib and libjpeg-turbo release archives and licenses are recorded with
 SHA-256 in `third_party/dependencies.json`. DOCX/ODT use pinned libzip commit

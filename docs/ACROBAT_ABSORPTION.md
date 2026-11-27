@@ -8,15 +8,13 @@ using QPDF, not recovered Adobe source code or a claim of full Acrobat parity.
 
 ## Object ownership
 
-| Operation | Existing document model | Qt-free PDF component |
-| --- | --- | --- |
-| Structure inspection | `Document`, `Page`, `Annotation`, `FormField`, `Document::attachments()` | `pdf::Document` and its readonly page/field/attachment snapshots |
-| Ordered page extraction, including repetitions | `DocumentEditor::extractPages()` returns a new `Document` | `pdf::Document::extractPages()` |
-| Merge selected pages from multiple documents | `DocumentEditor::mergePages()` and `DocumentPageSelection` | `pdf::Document::merge()` and `pdf::PageSelection` |
-| Relative batch rotation | `DocumentEditor::rotatePages()` | `pdf::Editor::rotatePages()` |
-| Info metadata updates/removals | `setMetadataBatch()`, `Document::removeMetadata()` | `pdf::Editor::setMetadata()` |
-| Unicode text notes | `addTextNote()`, `Annotation::contents()/author()/rect()` | `pdf::Editor::addTextNote()` |
-| Existing text-field values | `setTextField()`, `FormField::utf8Value()/maximumLength()` | `pdf::Editor::setTextField()` |
+- Operation: Structure inspection; Existing document model: `Document`, `Page`, `Annotation`, `FormField`, `Document::attachments()`; Qt-free PDF component: `pdf::Document` and its readonly page/field/attachment snapshots
+- Operation: Ordered page extraction, including repetitions; Existing document model: `DocumentEditor::extractPages()` returns a new `Document`; Qt-free PDF component: `pdf::Document::extractPages()`
+- Operation: Merge selected pages from multiple documents; Existing document model: `DocumentEditor::mergePages()` and `DocumentPageSelection`; Qt-free PDF component: `pdf::Document::merge()` and `pdf::PageSelection`
+- Operation: Relative batch rotation; Existing document model: `DocumentEditor::rotatePages()`; Qt-free PDF component: `pdf::Editor::rotatePages()`
+- Operation: Info metadata updates/removals; Existing document model: `setMetadataBatch()`, `Document::removeMetadata()`; Qt-free PDF component: `pdf::Editor::setMetadata()`
+- Operation: Unicode text notes; Existing document model: `addTextNote()`, `Annotation::contents()/author()/rect()`; Qt-free PDF component: `pdf::Editor::addTextNote()`
+- Operation: Existing text-field values; Existing document model: `setTextField()`, `FormField::utf8Value()/maximumLength()`; Qt-free PDF component: `pdf::Editor::setTextField()`
 
 All page indices are **zero based**, matching the existing SDK model. Extraction
 requires a nonempty selection and retains order and repetitions. An empty

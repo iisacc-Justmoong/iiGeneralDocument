@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/FILE_AUTHORSHIP.md",
-    "sha256": "1f3353665710c3ed21bff9a0d2e8e53e0af5d973921e2f3602e9317b93589a2a",
-    "bytes": 8488,
-    "line_count": 72,
+    "sha256": "3a4c1b508c8067458d02272b6122b030b9edef45656990c8212f82197112d239",
+    "bytes": 8583,
+    "line_count": 70,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -209,109 +209,111 @@
     },
     {
       "id": "b000023",
-      "kind": "table",
       "start_line": 34,
-      "end_line": 41,
-      "raw": "|형식|내부 표현|\n| --- | --- |\n| PDF |문서 정보 사전의 Unicode 하위의 `/iisacc:authorship` 문자열|\n| DOCX |`docProps/custom.xml`, `iisacc:authorship` 라는 사용자 정의 문자열 속성으로, 패키지 관계와 콘텐츠 타입을 포함합니다.|\n| ODT/FODT |문서 메타데이터의 `meta:user-defined` 문자열 속성|\n| DOC |기존 LibreOffice 브릿지는 변환을 통해 사용자 정의 속성을 유지합니다|\n| HTML/XML |`toFileBytes()` 는 기본64   UTF-8   JSON 주석을 추가하며;  `fromFileBytes()` 는 소스 파싱 전에 해당 엔벨로프를 검증하고 제거합니다|\n| `.tsdoc` |스키마 2 JSON 컨테이너(스키마 1 읽기 지원)는 헤더 메타데이터, 정확한 본문 HTML 및 완전한 유지 버전/스냅샷/차이점 저장소를 포함합니다|\n",
-      "columns": [
-        "형식",
-        "내부 표현"
-      ],
-      "rows": [
-        [
-          "PDF",
-          "문서 정보 사전의 Unicode 하위의 `/iisacc:authorship` 문자열"
-        ],
-        [
-          "DOCX",
-          "`docProps/custom.xml`, `iisacc:authorship` 라는 사용자 정의 문자열 속성으로, 패키지 관계와 콘텐츠 타입을 포함합니다."
-        ],
-        [
-          "ODT/FODT",
-          "문서 메타데이터의 `meta:user-defined` 문자열 속성"
-        ],
-        [
-          "DOC",
-          "기존 LibreOffice 브릿지는 변환을 통해 사용자 정의 속성을 유지합니다"
-        ],
-        [
-          "HTML/XML",
-          "`toFileBytes()` 는 기본64   UTF-8   JSON 주석을 추가하며;  `fromFileBytes()` 는 소스 파싱 전에 해당 엔벨로프를 검증하고 제거합니다"
-        ],
-        [
-          "`.tsdoc`",
-          "스키마 2 JSON 컨테이너(스키마 1 읽기 지원)는 헤더 메타데이터, 정확한 본문 HTML 및 완전한 유지 버전/스냅샷/차이점 저장소를 포함합니다"
-        ]
+      "end_line": 39,
+      "raw": "- 형식: PDF; 내부 표현: 문서 정보 사전의 Unicode 하위의 `/iisacc:authorship` 문자열\n- 형식: DOCX; 내부 표현: `docProps/custom.xml`, `iisacc:authorship` 라는 사용자 정의 문자열 속성으로, 패키지 관계와 콘텐츠 타입을 포함합니다.\n- 형식: ODT/FODT; 내부 표현: 문서 메타데이터의 `meta:user-defined` 문자열 속성\n- 형식: DOC; 내부 표현: 기존 LibreOffice 브릿지는 변환을 통해 사용자 정의 속성을 유지합니다\n- 형식: HTML/XML; 내부 표현: `toFileBytes()` 는 기본64   UTF-8   JSON 주석을 추가하며;  `fromFileBytes()` 는 소스 파싱 전에 해당 엔벨로프를 검증하고 제거합니다\n- 형식: `.tsdoc`; 내부 표현: 스키마 2 JSON 컨테이너(스키마 1 읽기 지원)는 헤더 메타데이터, 정확한 본문 HTML 및 완전한 유지 버전/스냅샷/차이점 저장소를 포함합니다\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "형식: PDF; 내부 표현: 문서 정보 사전의 Unicode 하위의 `/iisacc:authorship` 문자열",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "형식: DOCX; 내부 표현: `docProps/custom.xml`, `iisacc:authorship` 라는 사용자 정의 문자열 속성으로, 패키지 관계와 콘텐츠 타입을 포함합니다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "형식: ODT/FODT; 내부 표현: 문서 메타데이터의 `meta:user-defined` 문자열 속성",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "형식: DOC; 내부 표현: 기존 LibreOffice 브릿지는 변환을 통해 사용자 정의 속성을 유지합니다",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "형식: HTML/XML; 내부 표현: `toFileBytes()` 는 기본64   UTF-8   JSON 주석을 추가하며;  `fromFileBytes()` 는 소스 파싱 전에 해당 엔벨로프를 검증하고 제거합니다",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "형식: `.tsdoc`; 내부 표현: 스키마 2 JSON 컨테이너(스키마 1 읽기 지원)는 헤더 메타데이터, 정확한 본문 HTML 및 완전한 유지 버전/스냅샷/차이점 저장소를 포함합니다",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000024",
+      "kind": "blank",
+      "start_line": 40,
+      "end_line": 40,
+      "raw": "\n"
+    },
+    {
+      "id": "b000025",
+      "kind": "paragraph",
+      "start_line": 41,
+      "end_line": 41,
+      "raw": "[OpenDocument   1.3, 섹션 19.338](https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html) 은 `meta:value-type` 가 생략될 때 string 을 기본값으로 정의합니다. 리더는 LibreOffice 형식과 명시적인 string 타입을 허용합니다. 다른 작성된 값 타입, 중복 속성 및 잘못된 형식 장부는 읽기 오류를 발생시킵니다. PDF /Word 작성자는 정제된 장부를 사용하므로 예약된 원시 맵 값을 변경하면 작성된 출력에 임의의 인증 필드를 주입하지 않습니다\n"
+    },
+    {
+      "id": "b000026",
       "kind": "blank",
       "start_line": 42,
       "end_line": 42,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000027",
       "kind": "paragraph",
       "start_line": 43,
       "end_line": 43,
-      "raw": "[OpenDocument   1.3, 섹션 19.338](https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html) 은 `meta:value-type` 가 생략될 때 string 을 기본값으로 정의합니다. 리더는 LibreOffice 형식과 명시적인 string 타입을 허용합니다. 다른 작성된 값 타입, 중복 속성 및 잘못된 형식 장부는 읽기 오류를 발생시킵니다. PDF /Word 작성자는 정제된 장부를 사용하므로 예약된 원시 맵 값을 변경하면 작성된 출력에 임의의 인증 필드를 주입하지 않습니다\n"
+      "raw": "마크업 엔벨로프는 파일의 끝에서 `\\n<!--iisacc:authorship:v1:BASE64-->` 입니다. 표준 기본64 는 `--` 를 XML 주석에 도입할 수 없습니다. 원시 `html()` 와 `xml()` 는 변경되지 않는 오프셋을 가진 정확한 편집 가능한 본문으로 남아 있습니다. 파일 사용자는 귀속을 유지하려면 `toFileBytes` / `fromFileBytes` 를 사용해야 합니다. 잘못된 형식, 중복 또는 미래 버전 작성된 주석은 안전하게 거부한다 합니다. 외부 편집자는 사용자 정의 속성/주석을 제거할 수 있으므로 이러한 테스트된 경로 밖의 보존은 가정하지 않습니다\n"
     },
     {
-      "id": "b000026",
+      "id": "b000028",
       "kind": "blank",
       "start_line": 44,
       "end_line": 44,
       "raw": "\n"
     },
     {
-      "id": "b000027",
+      "id": "b000029",
       "kind": "paragraph",
       "start_line": 45,
       "end_line": 45,
-      "raw": "마크업 엔벨로프는 파일의 끝에서 `\\n<!--iisacc:authorship:v1:BASE64-->` 입니다. 표준 기본64 는 `--` 를 XML 주석에 도입할 수 없습니다. 원시 `html()` 와 `xml()` 는 변경되지 않는 오프셋을 가진 정확한 편집 가능한 본문으로 남아 있습니다. 파일 사용자는 귀속을 유지하려면 `toFileBytes` / `fromFileBytes` 를 사용해야 합니다. 잘못된 형식, 중복 또는 미래 버전 작성된 주석은 안전하게 거부한다 합니다. 외부 편집자는 사용자 정의 속성/주석을 제거할 수 있으므로 이러한 테스트된 경로 밖의 보존은 가정하지 않습니다\n"
+      "raw": "`.tsdoc` 파일은 `format: \"iiGeneralDocument.ThinkingSpace\"` , `schemaVersion: 1` , `header` , `bodyHtml` , 및 `history` 를 가집니다 역사는 버전, 스냅샷, 차이점, 가지치기된 개수 및 얕은 경계를 저장합니다 모든 버전 ID 및 가역적 차이점은 읽을 때 검증되며, 유지/가지치기된 역사는 보존됩니다 컨테이너는 64   MiB 로 제한되며, 최대 100 개의 유지 버전, 스냅샷 및 차이점을 가집니다 각 저자 장부는 iiFileProvider 로 1 MiB 로 제한됩니다. 이전 디스크 컨테이너는 없었으며, 알 수 없는 컨테이너 버전은 암시적으로 마이그레이션되는 대신 거부됩니다.\n"
     },
     {
-      "id": "b000028",
+      "id": "b000030",
       "kind": "blank",
       "start_line": 46,
       "end_line": 46,
       "raw": "\n"
     },
     {
-      "id": "b000029",
-      "kind": "paragraph",
+      "id": "b000031",
+      "kind": "html",
       "start_line": 47,
       "end_line": 47,
-      "raw": "`.tsdoc` 파일은 `format: \"iiGeneralDocument.ThinkingSpace\"` , `schemaVersion: 1` , `header` , `bodyHtml` , 및 `history` 를 가집니다 역사는 버전, 스냅샷, 차이점, 가지치기된 개수 및 얕은 경계를 저장합니다 모든 버전 ID 및 가역적 차이점은 읽을 때 검증되며, 유지/가지치기된 역사는 보존됩니다 컨테이너는 64   MiB 로 제한되며, 최대 100 개의 유지 버전, 스냅샷 및 차이점을 가집니다 각 저자 장부는 iiFileProvider 로 1 MiB 로 제한됩니다. 이전 디스크 컨테이너는 없었으며, 알 수 없는 컨테이너 버전은 암시적으로 마이그레이션되는 대신 거부됩니다.\n"
+      "raw": "<a id=\"dependency-and-validation\"></a>\n"
     },
     {
-      "id": "b000030",
+      "id": "b000032",
       "kind": "blank",
       "start_line": 48,
       "end_line": 48,
       "raw": "\n"
     },
     {
-      "id": "b000031",
-      "kind": "html",
-      "start_line": 49,
-      "end_line": 49,
-      "raw": "<a id=\"dependency-and-validation\"></a>\n"
-    },
-    {
-      "id": "b000032",
-      "kind": "blank",
-      "start_line": 50,
-      "end_line": 50,
-      "raw": "\n"
-    },
-    {
       "id": "b000033",
       "kind": "heading",
-      "start_line": 51,
-      "end_line": 51,
+      "start_line": 49,
+      "end_line": 49,
       "raw": "## 종속성 및 유효성 검사\n",
       "level": 2,
       "title": "종속성 및 유효성 검사"
@@ -319,57 +321,57 @@
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 52,
-      "end_line": 52,
+      "start_line": 50,
+      "end_line": 50,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "paragraph",
-      "start_line": 53,
-      "end_line": 53,
+      "start_line": 51,
+      "end_line": 51,
       "raw": "작성자와 파일 처리는 동일한 MIT의 형제 프로젝트 `iiFileProvider::Native`가 소유한다. JSON은 nlohmann/json, Unicode 정규화는 utf8proc, 시간·문자열·파일 인터페이스는 C++23 표준 타입을 사용한다. 공개 모델의 ABI 버전은 0.4이므로 기존 전체 모듈 소비자는 재빌드한다. 이전 프로필 및 장부의 형식과 내용은 유지되며 Qt 의존성은 없다.\n"
     },
     {
       "id": "b000036",
+      "kind": "blank",
+      "start_line": 52,
+      "end_line": 52,
+      "raw": "\n"
+    },
+    {
+      "id": "b000037",
+      "kind": "paragraph",
+      "start_line": 53,
+      "end_line": 53,
+      "raw": "테스트는 즉시 덤프, 무작위/거부된 편집, PDF / DOCX / DOC / ODT / FODT 및 마크업 라운드 트립, LibreOffice 의 기본 문자열 타입, 잘못된 형식/미래 메타데이터 및 완전/가려진 `.tsdoc` 이력을 다룹니다. 독립적으로 설치된 패키지 테스트는 내보낸 CMake 타겟과 헤더를 통해 동일한 계약을 연습합니다.\n"
+    },
+    {
+      "id": "b000038",
       "kind": "blank",
       "start_line": 54,
       "end_line": 54,
       "raw": "\n"
     },
     {
-      "id": "b000037",
+      "id": "b000039",
       "kind": "paragraph",
       "start_line": 55,
       "end_line": 55,
-      "raw": "테스트는 즉시 덤프, 무작위/거부된 편집, PDF / DOCX / DOC / ODT / FODT 및 마크업 라운드 트립, LibreOffice 의 기본 문자열 타입, 잘못된 형식/미래 메타데이터 및 완전/가려진 `.tsdoc` 이력을 다룹니다. 독립적으로 설치된 패키지 테스트는 내보낸 CMake 타겟과 헤더를 통해 동일한 계약을 연습합니다.\n"
-    },
-    {
-      "id": "b000038",
-      "kind": "blank",
-      "start_line": 56,
-      "end_line": 56,
-      "raw": "\n"
-    },
-    {
-      "id": "b000039",
-      "kind": "paragraph",
-      "start_line": 57,
-      "end_line": 57,
       "raw": "설치된 타깃은 비시스템 include 디렉터리를 내보내므로 선택한 SDK 접두사가 오래된 전역 `CPATH` 헤더보다 우선한다. 설치된 소비자 회귀 테스트는 충돌하는 레거시 umbrella 헤더를 의도적으로 제공한다. Thinking Space의 직렬화는 JSON을 작성하기 전에 UTF-8이 아닌 문자열을 거부한다.\n"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 58,
-      "end_line": 59,
+      "start_line": 56,
+      "end_line": 57,
       "raw": "\n\n"
     },
     {
       "id": "b000041",
       "kind": "heading",
-      "start_line": 60,
-      "end_line": 60,
+      "start_line": 58,
+      "end_line": 58,
       "raw": "## Native dependency migration (0.4)\n",
       "level": 2,
       "title": "Native dependency migration (0.4)"
@@ -377,29 +379,29 @@
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 61,
-      "end_line": 61,
+      "start_line": 59,
+      "end_line": 59,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "paragraph",
-      "start_line": 62,
-      "end_line": 67,
+      "start_line": 60,
+      "end_line": 65,
       "raw": "The complete module now uses C++23 standard types and open-source backends.\nThe full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml\nand persistence uses nlohmann/json. The markup algorithms retain the first-party\nrange/typed-attribute semantics described above. See [migration details](QT_REMOVAL.md)\nfor byte-string API changes, ABI compatibility, prior-file verification and the\nThinking Space schema-2 byte-diff encoding.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 68,
-      "end_line": 69,
+      "start_line": 66,
+      "end_line": 67,
       "raw": "\n\n"
     },
     {
       "id": "b000045",
       "kind": "heading",
-      "start_line": 70,
-      "end_line": 70,
+      "start_line": 68,
+      "end_line": 68,
       "raw": "## 검증 리소스\n",
       "level": 2,
       "title": "검증 리소스"
@@ -407,15 +409,15 @@
     {
       "id": "b000046",
       "kind": "blank",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 69,
+      "end_line": 69,
       "raw": "\n"
     },
     {
       "id": "b000047",
       "kind": "paragraph",
-      "start_line": 72,
-      "end_line": 72,
+      "start_line": 70,
+      "end_line": 70,
       "raw": "작성자 메타데이터 자동 테스트의 임시 문서는 `resources/` 아래 고유 디렉터리에 만들고 테스트 종료 시 정리한다. 기존 자산이나 빌드 캐시를 삭제하지 않는다.\n"
     }
   ],
@@ -450,7 +452,7 @@
       "level": 2,
       "title": "종속성 및 유효성 검사",
       "anchor": "종속성-및-유효성-검사",
-      "start_line": 51
+      "start_line": 49
     },
     {
       "block_id": "b000041",
@@ -458,7 +460,7 @@
       "level": 2,
       "title": "Native dependency migration (0.4)",
       "anchor": "native-dependency-migration-04",
-      "start_line": 60
+      "start_line": 58
     },
     {
       "block_id": "b000045",
@@ -466,21 +468,21 @@
       "level": 2,
       "title": "검증 리소스",
       "anchor": "검증-리소스",
-      "start_line": 70
+      "start_line": 68
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
         "block_id": "b000043",
-        "line": 63,
+        "line": 61,
         "text": "The full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000047",
-        "line": 72,
+        "line": 70,
         "text": "작성자 메타데이터 자동 테스트의 임시 문서는 `resources/` 아래 고유 디렉터리에 만들고 테스트 종료 시 정리한다. 기존 자산이나 빌드 캐시를 삭제하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -493,51 +495,17 @@
         "label": "OpenDocument   1.3, 섹션 19.338",
         "target": "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html",
         "kind": "external",
-        "line": 43
+        "line": 41
       },
       {
         "block_id": "b000043",
         "label": "migration details",
         "target": "QT_REMOVAL.md",
         "kind": "relative",
-        "line": 65
+        "line": 63
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000023",
-        "columns": [
-          "형식",
-          "내부 표현"
-        ],
-        "rows": [
-          [
-            "PDF",
-            "문서 정보 사전의 Unicode 하위의 `/iisacc:authorship` 문자열"
-          ],
-          [
-            "DOCX",
-            "`docProps/custom.xml`, `iisacc:authorship` 라는 사용자 정의 문자열 속성으로, 패키지 관계와 콘텐츠 타입을 포함합니다."
-          ],
-          [
-            "ODT/FODT",
-            "문서 메타데이터의 `meta:user-defined` 문자열 속성"
-          ],
-          [
-            "DOC",
-            "기존 LibreOffice 브릿지는 변환을 통해 사용자 정의 속성을 유지합니다"
-          ],
-          [
-            "HTML/XML",
-            "`toFileBytes()` 는 기본64   UTF-8   JSON 주석을 추가하며;  `fromFileBytes()` 는 소스 파싱 전에 해당 엔벨로프를 검증하고 제거합니다"
-          ],
-          [
-            "`.tsdoc`",
-            "스키마 2 JSON 컨테이너(스키마 1 읽기 지원)는 헤더 메타데이터, 정확한 본문 HTML 및 완전한 유지 버전/스냅샷/차이점 저장소를 포함합니다"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

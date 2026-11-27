@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/QT_REMOVAL.md",
-    "sha256": "c1ced586ea89d2c03ce8377f7350b53ed55f5008a685562b9f8009af0dc076c4",
-    "bytes": 7543,
-    "line_count": 121,
+    "sha256": "e6c189412e0e86b494935a06f0c71400ecae8fd59709400826a12bffc33a757a",
+    "bytes": 7829,
+    "line_count": 119,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -70,84 +70,79 @@
     },
     {
       "id": "b000007",
-      "kind": "table",
       "start_line": 11,
-      "end_line": 20,
-      "raw": "| Responsibility | Implementation | Public boundary |\n| --- | --- | --- |\n| File access and atomic publication | `iiFileProvider::Native`, standard streams/filesystem with small POSIX/Win32 publication adapters | `std::filesystem::path`, byte strings/spans |\n| Author snapshots and ledger | `iiFileProvider::Native`, nlohmann/json and utf8proc | Standard strings, maps and value objects |\n| PDF interpretation/transformation | Private QPDF 12.3.2 with zlib 1.3.1 and libjpeg-turbo 3.2.0 | SDK document/page/element objects or `pdf::Document` |\n| DOCX/ODT packages | Private libzip 1.11.4 | `WordDocument` |\n| OOXML and OpenDocument XML | Private pugixml 1.16, standard Unicode/namespace validation | `WordDocument` |\n| HTML and typed XML source ranges | `iiXml::Markup` source-preserving C++23 tag parser and block range tracker | Stable SDK block/node IDs |\n| Thinking Space persistence | Private nlohmann/json 3.12.0; SHA-256 supplied by Native provider | Standard byte strings and SDK history objects |\n| Legacy `.doc` conversion | Optional installed LibreOffice, isolated native process/profile with a timeout | `WordDocumentReader`/`WordDocumentWriter` |\n",
-      "columns": [
-        "Responsibility",
-        "Implementation",
-        "Public boundary"
-      ],
-      "rows": [
-        [
-          "File access and atomic publication",
-          "`iiFileProvider::Native`, standard streams/filesystem with small POSIX/Win32 publication adapters",
-          "`std::filesystem::path`, byte strings/spans"
-        ],
-        [
-          "Author snapshots and ledger",
-          "`iiFileProvider::Native`, nlohmann/json and utf8proc",
-          "Standard strings, maps and value objects"
-        ],
-        [
-          "PDF interpretation/transformation",
-          "Private QPDF 12.3.2 with zlib 1.3.1 and libjpeg-turbo 3.2.0",
-          "SDK document/page/element objects or `pdf::Document`"
-        ],
-        [
-          "DOCX/ODT packages",
-          "Private libzip 1.11.4",
-          "`WordDocument`"
-        ],
-        [
-          "OOXML and OpenDocument XML",
-          "Private pugixml 1.16, standard Unicode/namespace validation",
-          "`WordDocument`"
-        ],
-        [
-          "HTML and typed XML source ranges",
-          "`iiXml::Markup` source-preserving C++23 tag parser and block range tracker",
-          "Stable SDK block/node IDs"
-        ],
-        [
-          "Thinking Space persistence",
-          "Private nlohmann/json 3.12.0; SHA-256 supplied by Native provider",
-          "Standard byte strings and SDK history objects"
-        ],
-        [
-          "Legacy `.doc` conversion",
-          "Optional installed LibreOffice, isolated native process/profile with a timeout",
-          "`WordDocumentReader`/`WordDocumentWriter`"
-        ]
+      "end_line": 18,
+      "raw": "- Responsibility: File access and atomic publication; Implementation: `iiFileProvider::Native`, standard streams/filesystem with small POSIX/Win32 publication adapters; Public boundary: `std::filesystem::path`, byte strings/spans\n- Responsibility: Author snapshots and ledger; Implementation: `iiFileProvider::Native`, nlohmann/json and utf8proc; Public boundary: Standard strings, maps and value objects\n- Responsibility: PDF interpretation/transformation; Implementation: Private QPDF 12.3.2 with zlib 1.3.1 and libjpeg-turbo 3.2.0; Public boundary: SDK document/page/element objects or `pdf::Document`\n- Responsibility: DOCX/ODT packages; Implementation: Private libzip 1.11.4; Public boundary: `WordDocument`\n- Responsibility: OOXML and OpenDocument XML; Implementation: Private pugixml 1.16, standard Unicode/namespace validation; Public boundary: `WordDocument`\n- Responsibility: HTML and typed XML source ranges; Implementation: `iiXml::Markup` source-preserving C++23 tag parser and block range tracker; Public boundary: Stable SDK block/node IDs\n- Responsibility: Thinking Space persistence; Implementation: Private nlohmann/json 3.12.0; SHA-256 supplied by Native provider; Public boundary: Standard byte strings and SDK history objects\n- Responsibility: Legacy `.doc` conversion; Implementation: Optional installed LibreOffice, isolated native process/profile with a timeout; Public boundary: `WordDocumentReader`/`WordDocumentWriter`\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Responsibility: File access and atomic publication; Implementation: `iiFileProvider::Native`, standard streams/filesystem with small POSIX/Win32 publication adapters; Public boundary: `std::filesystem::path`, byte strings/spans",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Responsibility: Author snapshots and ledger; Implementation: `iiFileProvider::Native`, nlohmann/json and utf8proc; Public boundary: Standard strings, maps and value objects",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Responsibility: PDF interpretation/transformation; Implementation: Private QPDF 12.3.2 with zlib 1.3.1 and libjpeg-turbo 3.2.0; Public boundary: SDK document/page/element objects or `pdf::Document`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Responsibility: DOCX/ODT packages; Implementation: Private libzip 1.11.4; Public boundary: `WordDocument`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Responsibility: OOXML and OpenDocument XML; Implementation: Private pugixml 1.16, standard Unicode/namespace validation; Public boundary: `WordDocument`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Responsibility: HTML and typed XML source ranges; Implementation: `iiXml::Markup` source-preserving C++23 tag parser and block range tracker; Public boundary: Stable SDK block/node IDs",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Responsibility: Thinking Space persistence; Implementation: Private nlohmann/json 3.12.0; SHA-256 supplied by Native provider; Public boundary: Standard byte strings and SDK history objects",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Responsibility: Legacy `.doc` conversion; Implementation: Optional installed LibreOffice, isolated native process/profile with a timeout; Public boundary: `WordDocumentReader`/`WordDocumentWriter`",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 21,
-      "end_line": 21,
+      "start_line": 19,
+      "end_line": 19,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 22,
-      "end_line": 28,
+      "start_line": 20,
+      "end_line": 26,
       "raw": "The authored implementation uses C++23 without compiler language extensions.\nUpstream zlib, libjpeg-turbo, libzip and utf8proc retain their original C sources;\nthese are open-source dependencies, not an extra authored application language.\nPOSIX/Win32 calls are confined to native file/process boundaries because standard\nC++ does not specify atomic replacement on every platform or subprocess creation.\nQt frameworks, bindings, Python interpreters and commercial SDKs are not part of\nthe product runtime.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 29,
-      "end_line": 29,
+      "start_line": 27,
+      "end_line": 27,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "heading",
-      "start_line": 30,
-      "end_line": 30,
+      "start_line": 28,
+      "end_line": 28,
       "raw": "## Consumer migration\n",
       "level": 2,
       "title": "Consumer migration"
@@ -155,29 +150,29 @@
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 31,
-      "end_line": 31,
+      "start_line": 29,
+      "end_line": 29,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 32,
-      "end_line": 34,
+      "start_line": 30,
+      "end_line": 32,
       "raw": "The standard-only provider is a separate package in the existing iiFileProvider\ninstallation prefix. It shares the provider's staged-file lease coordination but\nhas no linkage to the legacy provider library or its object-store targets.\n"
     },
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 35,
-      "end_line": 35,
+      "start_line": 33,
+      "end_line": 33,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "fenced_code",
-      "start_line": 36,
-      "end_line": 39,
+      "start_line": 34,
+      "end_line": 37,
       "raw": "```cmake\nfind_package(iiGeneralDocument 0.4 CONFIG REQUIRED)\ntarget_link_libraries(application PRIVATE iiGeneralDocument::iiGeneralDocument)\n```\n",
       "language": "cmake",
       "code": "find_package(iiGeneralDocument 0.4 CONFIG REQUIRED)\ntarget_link_libraries(application PRIVATE iiGeneralDocument::iiGeneralDocument)\n",
@@ -186,15 +181,15 @@
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 40,
-      "end_line": 40,
+      "start_line": 38,
+      "end_line": 38,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "fenced_code",
-      "start_line": 41,
-      "end_line": 54,
+      "start_line": 39,
+      "end_line": 52,
       "raw": "```cpp\n#include <iiGeneralDocument/iiGeneralDocument.h>\n#include <iiFileProviderNative.h>\n\nauto author = iiFileProvider::native::FileAuthor::fromIisaccAccount(\n    {{\"sub\", \"document-author\"}, {\"email\", \"author@example.com\"},\n     {\"displayName\", \"Document Author\"}},\n    \"https://iisacc.com\");\nauto document = ii::document::HtmlBlockDocument::fromHtml(\"<p>Example</p>\");\nif (author) document.setFileAuthor(*author);\nstd::string bytes = document.toFileBytes();\niiFileProvider::native::File::write(\"example.html\", bytes);\nauto reopened = ii::document::HtmlBlockDocument::fromFileBytes(bytes);\n```\n",
       "language": "cpp",
       "code": "#include <iiGeneralDocument/iiGeneralDocument.h>\n#include <iiFileProviderNative.h>\n\nauto author = iiFileProvider::native::FileAuthor::fromIisaccAccount(\n    {{\"sub\", \"document-author\"}, {\"email\", \"author@example.com\"},\n     {\"displayName\", \"Document Author\"}},\n    \"https://iisacc.com\");\nauto document = ii::document::HtmlBlockDocument::fromHtml(\"<p>Example</p>\");\nif (author) document.setFileAuthor(*author);\nstd::string bytes = document.toFileBytes();\niiFileProvider::native::File::write(\"example.html\", bytes);\nauto reopened = ii::document::HtmlBlockDocument::fromFileBytes(bytes);\n",
@@ -203,29 +198,29 @@
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 55,
-      "end_line": 55,
+      "start_line": 53,
+      "end_line": 53,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 56,
-      "end_line": 62,
+      "start_line": 54,
+      "end_line": 60,
       "raw": "`Document`, `WordDocument`, `HtmlBlockDocument`, `XmlTreeDocument` and\n`ThinkingSpaceDocument` now expose `iiFileProvider::native::Authorship` and\n`FileAuthor`. HTML, XML and Thinking Space `toFileBytes()` returns `std::string`;\n`fromFileBytes()` accepts `std::string_view`. Byte strings can include NUL bytes.\nThe PDF byte-object component continues to use `std::vector<std::byte>`.\nThere are no QObject lifetimes, event-loop setup or Qt conversions in consumers.\nVersion 0.4 has a new shared-library ABI; clients of the full 0.3 API must rebuild.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 61,
+      "end_line": 61,
       "raw": "\n"
     },
     {
       "id": "b000021",
       "kind": "heading",
-      "start_line": 64,
-      "end_line": 64,
+      "start_line": 62,
+      "end_line": 62,
       "raw": "## Existing file compatibility\n",
       "level": 2,
       "title": "Existing file compatibility"
@@ -233,57 +228,57 @@
     {
       "id": "b000022",
       "kind": "blank",
-      "start_line": 65,
-      "end_line": 65,
+      "start_line": 63,
+      "end_line": 63,
       "raw": "\n"
     },
     {
       "id": "b000023",
       "kind": "paragraph",
-      "start_line": 66,
-      "end_line": 70,
+      "start_line": 64,
+      "end_line": 68,
       "raw": "Author profile schema 1 and author ledger schemas 1, 2 and 3 remain readable.\nThe complete profile is retained, including details, attribution, device data,\nparticipants and named links. Reading a file never selects its author as the\ncurrent editing identity. HTML/XML Base64 metadata comments and Word/PDF embedded\nmetadata retain their established format and key.\n"
     },
     {
       "id": "b000024",
       "kind": "blank",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 69,
+      "end_line": 69,
       "raw": "\n"
     },
     {
       "id": "b000025",
       "kind": "paragraph",
-      "start_line": 72,
-      "end_line": 79,
+      "start_line": 70,
+      "end_line": 77,
       "raw": "Thinking Space schema 1 remains readable. New writes use schema 2: `removed` and\n`inserted` in history diffs contain canonical Base64 because byte-prefix/suffix\ndiffs can cut through a multibyte UTF-8 character. Header/body text stays UTF-8.\nSHA-256 object IDs are calculated from the same original bytes; upgrading a file\ndoes not rewrite its stored snapshot, diff or commit IDs. The former schema-1\nwriter could fail on a valid Korean/emoji change whose diff was not itself UTF-8.\nSchema 2 fixes that failure without changing history identity or the 100-version\nretention contract. A 0.3 reader cannot open a newly written schema-2 `.tsdoc`.\n"
     },
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 80,
-      "end_line": 80,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "paragraph",
-      "start_line": 81,
-      "end_line": 86,
+      "start_line": 79,
+      "end_line": 84,
       "raw": "Native XML decoding accepts UTF-8, BOM/recognized UTF-16 and UTF-32, and declared\nISO-8859-1. Invalid encodings, XML scalars, unknown/numeric entities, duplicate\nexpanded attribute names and unbound namespace prefixes fail closed. DTDs are\nnot externally loaded or resolved; the OpenDocument format layer rejects DTDs.\nThe source-preserving HTML/typed-XML model keeps its separate, relaxed markup\ncontract; it is not a W3C schema or browser DOM engine.\n"
     },
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 87,
-      "end_line": 87,
+      "start_line": 85,
+      "end_line": 85,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "heading",
-      "start_line": 88,
-      "end_line": 88,
+      "start_line": 86,
+      "end_line": 86,
       "raw": "## Verification\n",
       "level": 2,
       "title": "Verification"
@@ -291,43 +286,43 @@
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 89,
-      "end_line": 89,
+      "start_line": 87,
+      "end_line": 87,
       "raw": "\n"
     },
     {
       "id": "b000031",
       "kind": "paragraph",
-      "start_line": 90,
-      "end_line": 97,
+      "start_line": 88,
+      "end_line": 95,
       "raw": "`NativeDependencies` scans authored source/tests for Qt types and checks the full\nmacOS library's load commands. Staged and actual installed consumer builds disable\nQt, the legacy iiXml/iiHtmlBlock packages and the legacy iiFileProvider package while requiring the Qt-free iiXmlMarkup component. Consumer compilation and execution are distinct checks. Existing PDF, Word, ODF, HTML, XML,\nauthorship and history tests remain active. `NativeMigration` uses files generated\nby the installed 0.3 library and compares full profile/ledger JSON and every history\nID. `CodecValidation` covers malformed entities/namespaces, Unicode byte diffs,\nUTF-16 surrogates and canonical Base64. Permission tests require new Word files to\nuse ordinary `0666 & umask` modes and replacements to preserve existing modes.\n"
     },
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 98,
-      "end_line": 98,
+      "start_line": 96,
+      "end_line": 96,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "paragraph",
-      "start_line": 99,
-      "end_line": 102,
+      "start_line": 97,
+      "end_line": 100,
       "raw": "Test fixtures belong in `resources/`; build and staging output belongs in `build/`.\nEarlier macOS execution evidence is historical; this change does not imply a new\napplication execution. Windows/Linux branches require their own native toolchains\nand execution before platform-completion claims.\n"
     },
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 103,
-      "end_line": 104,
+      "start_line": 101,
+      "end_line": 102,
       "raw": "\n\n"
     },
     {
       "id": "b000035",
       "kind": "heading",
-      "start_line": 105,
-      "end_line": 105,
+      "start_line": 103,
+      "end_line": 103,
       "raw": "## Dependency boundary enforcement\n",
       "level": 2,
       "title": "Dependency boundary enforcement"
@@ -335,29 +330,29 @@
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 106,
-      "end_line": 106,
+      "start_line": 104,
+      "end_line": 104,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "paragraph",
-      "start_line": 107,
-      "end_line": 118,
+      "start_line": 105,
+      "end_line": 116,
       "raw": "The build and installed package inspect the document target graph, including\ntransitive interfaces, link options, imported binary paths, include paths and\nQt module definitions. An application may use Qt separately; only a Qt\ndependency of the document target is rejected. The `QtBoundary` test exercises\nindirect links, generator expressions, opaque imported libraries and definitions.\n`QtInstalledBoundary` stages the package and verifies an unrelated Qt application\ntarget is allowed, a transitive Qt provider is rejected, and PDF remains independent.\nIts temporary staging preserves the main build's install manifest and is removed after the check.\n`QtBinaryAudit` covers Mach-O, ELF and PE import text, including misleading parent\npaths. `NativeDependencies` inspects the document, PDF and provider binaries on\nnative macOS, Linux or Windows, and examines the static markup archive on Unix.\nCross-compiled binaries are not treated as host runtime evidence.\n"
     },
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 119,
-      "end_line": 119,
+      "start_line": 117,
+      "end_line": 117,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 120,
-      "end_line": 121,
+      "start_line": 118,
+      "end_line": 119,
       "raw": "The document SDK already has native file, markup and PDF components, so no\nadditional replacement SDK is required for the current Qt-free contract.\n"
     }
   ],
@@ -384,7 +379,7 @@
       "level": 2,
       "title": "Consumer migration",
       "anchor": "consumer-migration",
-      "start_line": 30
+      "start_line": 28
     },
     {
       "block_id": "b000021",
@@ -392,7 +387,7 @@
       "level": 2,
       "title": "Existing file compatibility",
       "anchor": "existing-file-compatibility",
-      "start_line": 64
+      "start_line": 62
     },
     {
       "block_id": "b000029",
@@ -400,7 +395,7 @@
       "level": 2,
       "title": "Verification",
       "anchor": "verification",
-      "start_line": 88
+      "start_line": 86
     },
     {
       "block_id": "b000035",
@@ -408,28 +403,28 @@
       "level": 2,
       "title": "Dependency boundary enforcement",
       "anchor": "dependency-boundary-enforcement",
-      "start_line": 105
+      "start_line": 103
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
         "block_id": "b000019",
-        "line": 62,
+        "line": 60,
         "text": "Version 0.4 has a new shared-library ABI; clients of the full 0.3 API must rebuild.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000023",
-        "line": 68,
+        "line": 66,
         "text": "participants and named links. Reading a file never selects its author as the",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000039",
-        "line": 121,
+        "line": 119,
         "text": "additional replacement SDK is required for the current Qt-free contract.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -437,58 +432,7 @@
     ],
     "commands": [],
     "links": [],
-    "tables": [
-      {
-        "block_id": "b000007",
-        "columns": [
-          "Responsibility",
-          "Implementation",
-          "Public boundary"
-        ],
-        "rows": [
-          [
-            "File access and atomic publication",
-            "`iiFileProvider::Native`, standard streams/filesystem with small POSIX/Win32 publication adapters",
-            "`std::filesystem::path`, byte strings/spans"
-          ],
-          [
-            "Author snapshots and ledger",
-            "`iiFileProvider::Native`, nlohmann/json and utf8proc",
-            "Standard strings, maps and value objects"
-          ],
-          [
-            "PDF interpretation/transformation",
-            "Private QPDF 12.3.2 with zlib 1.3.1 and libjpeg-turbo 3.2.0",
-            "SDK document/page/element objects or `pdf::Document`"
-          ],
-          [
-            "DOCX/ODT packages",
-            "Private libzip 1.11.4",
-            "`WordDocument`"
-          ],
-          [
-            "OOXML and OpenDocument XML",
-            "Private pugixml 1.16, standard Unicode/namespace validation",
-            "`WordDocument`"
-          ],
-          [
-            "HTML and typed XML source ranges",
-            "`iiXml::Markup` source-preserving C++23 tag parser and block range tracker",
-            "Stable SDK block/node IDs"
-          ],
-          [
-            "Thinking Space persistence",
-            "Private nlohmann/json 3.12.0; SHA-256 supplied by Native provider",
-            "Standard byte strings and SDK history objects"
-          ],
-          [
-            "Legacy `.doc` conversion",
-            "Optional installed LibreOffice, isolated native process/profile with a timeout",
-            "`WordDocumentReader`/`WordDocumentWriter`"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

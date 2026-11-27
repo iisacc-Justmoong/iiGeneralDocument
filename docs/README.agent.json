@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "156c0ac59d69a4932c5985ce82a829f5795b8a1505f2ab68122dc3530d53fe93",
-    "bytes": 2053,
-    "line_count": 30,
+    "sha256": "bc9f689a146272562d305797b5c7a6a5bc001f8c2883f9a8f3bf1a39a8ad36b3",
+    "bytes": 2393,
+    "line_count": 28,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -77,102 +77,118 @@
     },
     {
       "id": "b000008",
-      "kind": "table",
       "start_line": 8,
-      "end_line": 29,
-      "raw": "| Document | Agent JSON |\n| --- | --- |\n| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |\n| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |\n| [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) | [JSON](entrypoints/THIRD_PARTY_NOTICES.agent.json) |\n| [`docs/ACROBAT_ABSORPTION.md`](ACROBAT_ABSORPTION.md) | [JSON](ACROBAT_ABSORPTION.agent.json) |\n| [`docs/API.md`](API.md) | [JSON](API.agent.json) |\n| [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) | [JSON](ARCHITECTURE.agent.json) |\n| [`docs/DynamicLinking.md`](DynamicLinking.md) | [JSON](DynamicLinking.agent.json) |\n| [`docs/FILE_AUTHORSHIP.md`](FILE_AUTHORSHIP.md) | [JSON](FILE_AUTHORSHIP.agent.json) |\n| [`docs/HTML_BLOCK_CRUD.md`](HTML_BLOCK_CRUD.md) | [JSON](HTML_BLOCK_CRUD.agent.json) |\n| [`docs/ODF_SUPPORT.md`](ODF_SUPPORT.md) | [JSON](ODF_SUPPORT.agent.json) |\n| [`docs/PDF_SUPPORT.md`](PDF_SUPPORT.md) | [JSON](PDF_SUPPORT.agent.json) |\n| [`docs/PERFORMANCE.md`](PERFORMANCE.md) | [JSON](PERFORMANCE.agent.json) |\n| [`docs/QT_REMOVAL.md`](QT_REMOVAL.md) | [JSON](QT_REMOVAL.agent.json) |\n| [`docs/THINKING_SPACE_DOCUMENT.md`](THINKING_SPACE_DOCUMENT.md) | [JSON](THINKING_SPACE_DOCUMENT.agent.json) |\n| [`docs/WORD_SUPPORT.md`](WORD_SUPPORT.md) | [JSON](WORD_SUPPORT.agent.json) |\n| [`docs/Windows.md`](Windows.md) | [JSON](Windows.agent.json) |\n| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |\n| [`docs/XML_TREE_CRUD.md`](XML_TREE_CRUD.md) | [JSON](XML_TREE_CRUD.agent.json) |\n| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |\n| [`tests/fixtures/native-upgrade/README.md`](../tests/fixtures/native-upgrade/README.md) | [JSON](mirrors/tests/fixtures/native-upgrade/README.agent.json) |\n",
-      "columns": [
-        "Document",
-        "Agent JSON"
-      ],
-      "rows": [
-        [
-          "[`AGENT.md`](../AGENT.md)",
-          "[JSON](entrypoints/AGENT.agent.json)"
-        ],
-        [
-          "[`README.md`](../README.md)",
-          "[JSON](entrypoints/README.agent.json)"
-        ],
-        [
-          "[`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)",
-          "[JSON](entrypoints/THIRD_PARTY_NOTICES.agent.json)"
-        ],
-        [
-          "[`docs/ACROBAT_ABSORPTION.md`](ACROBAT_ABSORPTION.md)",
-          "[JSON](ACROBAT_ABSORPTION.agent.json)"
-        ],
-        [
-          "[`docs/API.md`](API.md)",
-          "[JSON](API.agent.json)"
-        ],
-        [
-          "[`docs/ARCHITECTURE.md`](ARCHITECTURE.md)",
-          "[JSON](ARCHITECTURE.agent.json)"
-        ],
-        [
-          "[`docs/DynamicLinking.md`](DynamicLinking.md)",
-          "[JSON](DynamicLinking.agent.json)"
-        ],
-        [
-          "[`docs/FILE_AUTHORSHIP.md`](FILE_AUTHORSHIP.md)",
-          "[JSON](FILE_AUTHORSHIP.agent.json)"
-        ],
-        [
-          "[`docs/HTML_BLOCK_CRUD.md`](HTML_BLOCK_CRUD.md)",
-          "[JSON](HTML_BLOCK_CRUD.agent.json)"
-        ],
-        [
-          "[`docs/ODF_SUPPORT.md`](ODF_SUPPORT.md)",
-          "[JSON](ODF_SUPPORT.agent.json)"
-        ],
-        [
-          "[`docs/PDF_SUPPORT.md`](PDF_SUPPORT.md)",
-          "[JSON](PDF_SUPPORT.agent.json)"
-        ],
-        [
-          "[`docs/PERFORMANCE.md`](PERFORMANCE.md)",
-          "[JSON](PERFORMANCE.agent.json)"
-        ],
-        [
-          "[`docs/QT_REMOVAL.md`](QT_REMOVAL.md)",
-          "[JSON](QT_REMOVAL.agent.json)"
-        ],
-        [
-          "[`docs/THINKING_SPACE_DOCUMENT.md`](THINKING_SPACE_DOCUMENT.md)",
-          "[JSON](THINKING_SPACE_DOCUMENT.agent.json)"
-        ],
-        [
-          "[`docs/WORD_SUPPORT.md`](WORD_SUPPORT.md)",
-          "[JSON](WORD_SUPPORT.agent.json)"
-        ],
-        [
-          "[`docs/Windows.md`](Windows.md)",
-          "[JSON](Windows.agent.json)"
-        ],
-        [
-          "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-          "[JSON](WindowsBuildAndRun.agent.json)"
-        ],
-        [
-          "[`docs/XML_TREE_CRUD.md`](XML_TREE_CRUD.md)",
-          "[JSON](XML_TREE_CRUD.agent.json)"
-        ],
-        [
-          "[`docs/documentation-structure.md`](documentation-structure.md)",
-          "[JSON](documentation-structure.agent.json)"
-        ],
-        [
-          "[`tests/fixtures/native-upgrade/README.md`](../tests/fixtures/native-upgrade/README.md)",
-          "[JSON](mirrors/tests/fixtures/native-upgrade/README.agent.json)"
-        ]
+      "end_line": 27,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md); Agent JSON: [JSON](Entrypoints/THIRD_PARTY_NOTICES.agent.json)\n- Document: [`docs/ACROBAT_ABSORPTION.md`](ACROBAT_ABSORPTION.md); Agent JSON: [JSON](ACROBAT_ABSORPTION.agent.json)\n- Document: [`docs/API.md`](API.md); Agent JSON: [JSON](API.agent.json)\n- Document: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md); Agent JSON: [JSON](ARCHITECTURE.agent.json)\n- Document: [`docs/DynamicLinking.md`](DynamicLinking.md); Agent JSON: [JSON](DynamicLinking.agent.json)\n- Document: [`docs/FILE_AUTHORSHIP.md`](FILE_AUTHORSHIP.md); Agent JSON: [JSON](FILE_AUTHORSHIP.agent.json)\n- Document: [`docs/HTML_BLOCK_CRUD.md`](HTML_BLOCK_CRUD.md); Agent JSON: [JSON](HTML_BLOCK_CRUD.agent.json)\n- Document: [`docs/ODF_SUPPORT.md`](ODF_SUPPORT.md); Agent JSON: [JSON](ODF_SUPPORT.agent.json)\n- Document: [`docs/PDF_SUPPORT.md`](PDF_SUPPORT.md); Agent JSON: [JSON](PDF_SUPPORT.agent.json)\n- Document: [`docs/PERFORMANCE.md`](PERFORMANCE.md); Agent JSON: [JSON](PERFORMANCE.agent.json)\n- Document: [`docs/QT_REMOVAL.md`](QT_REMOVAL.md); Agent JSON: [JSON](QT_REMOVAL.agent.json)\n- Document: [`docs/THINKING_SPACE_DOCUMENT.md`](THINKING_SPACE_DOCUMENT.md); Agent JSON: [JSON](THINKING_SPACE_DOCUMENT.agent.json)\n- Document: [`docs/WORD_SUPPORT.md`](WORD_SUPPORT.md); Agent JSON: [JSON](WORD_SUPPORT.agent.json)\n- Document: [`docs/Windows.md`](Windows.md); Agent JSON: [JSON](Windows.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/XML_TREE_CRUD.md`](XML_TREE_CRUD.md); Agent JSON: [JSON](XML_TREE_CRUD.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n- Document: [`tests/fixtures/native-upgrade/README.md`](../tests/fixtures/native-upgrade/README.md); Agent JSON: [JSON](Mirrors/Tests/Fixtures/Native-upgrade/README.agent.json)\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md); Agent JSON: [JSON](Entrypoints/THIRD_PARTY_NOTICES.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/ACROBAT_ABSORPTION.md`](ACROBAT_ABSORPTION.md); Agent JSON: [JSON](ACROBAT_ABSORPTION.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/API.md`](API.md); Agent JSON: [JSON](API.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md); Agent JSON: [JSON](ARCHITECTURE.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/DynamicLinking.md`](DynamicLinking.md); Agent JSON: [JSON](DynamicLinking.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/FILE_AUTHORSHIP.md`](FILE_AUTHORSHIP.md); Agent JSON: [JSON](FILE_AUTHORSHIP.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/HTML_BLOCK_CRUD.md`](HTML_BLOCK_CRUD.md); Agent JSON: [JSON](HTML_BLOCK_CRUD.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/ODF_SUPPORT.md`](ODF_SUPPORT.md); Agent JSON: [JSON](ODF_SUPPORT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/PDF_SUPPORT.md`](PDF_SUPPORT.md); Agent JSON: [JSON](PDF_SUPPORT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/PERFORMANCE.md`](PERFORMANCE.md); Agent JSON: [JSON](PERFORMANCE.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/QT_REMOVAL.md`](QT_REMOVAL.md); Agent JSON: [JSON](QT_REMOVAL.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/THINKING_SPACE_DOCUMENT.md`](THINKING_SPACE_DOCUMENT.md); Agent JSON: [JSON](THINKING_SPACE_DOCUMENT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/WORD_SUPPORT.md`](WORD_SUPPORT.md); Agent JSON: [JSON](WORD_SUPPORT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Windows.md`](Windows.md); Agent JSON: [JSON](Windows.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/XML_TREE_CRUD.md`](XML_TREE_CRUD.md); Agent JSON: [JSON](XML_TREE_CRUD.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`tests/fixtures/native-upgrade/README.md`](../tests/fixtures/native-upgrade/README.md); Agent JSON: [JSON](Mirrors/Tests/Fixtures/Native-upgrade/README.agent.json)",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000009",
       "kind": "html",
-      "start_line": 30,
-      "end_line": 30,
+      "start_line": 28,
+      "end_line": 28,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
     }
   ],
@@ -203,373 +219,283 @@
         "label": "`AGENT.md`",
         "target": "../AGENT.md",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/AGENT.agent.json",
+        "target": "Entrypoints/AGENT.agent.json",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "`README.md`",
         "target": "../README.md",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/README.agent.json",
+        "target": "Entrypoints/README.agent.json",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "`THIRD_PARTY_NOTICES.md`",
         "target": "../THIRD_PARTY_NOTICES.md",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/THIRD_PARTY_NOTICES.agent.json",
+        "target": "Entrypoints/THIRD_PARTY_NOTICES.agent.json",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "`docs/ACROBAT_ABSORPTION.md`",
         "target": "ACROBAT_ABSORPTION.md",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "ACROBAT_ABSORPTION.agent.json",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "`docs/API.md`",
         "target": "API.md",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "API.agent.json",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "`docs/ARCHITECTURE.md`",
         "target": "ARCHITECTURE.md",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "ARCHITECTURE.agent.json",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "`docs/DynamicLinking.md`",
         "target": "DynamicLinking.md",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "DynamicLinking.agent.json",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "`docs/FILE_AUTHORSHIP.md`",
         "target": "FILE_AUTHORSHIP.md",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "FILE_AUTHORSHIP.agent.json",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "`docs/HTML_BLOCK_CRUD.md`",
         "target": "HTML_BLOCK_CRUD.md",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "HTML_BLOCK_CRUD.agent.json",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "`docs/ODF_SUPPORT.md`",
         "target": "ODF_SUPPORT.md",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "ODF_SUPPORT.agent.json",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "`docs/PDF_SUPPORT.md`",
         "target": "PDF_SUPPORT.md",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PDF_SUPPORT.agent.json",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "`docs/PERFORMANCE.md`",
         "target": "PERFORMANCE.md",
         "kind": "relative",
-        "line": 21
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PERFORMANCE.agent.json",
         "kind": "relative",
-        "line": 21
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "`docs/QT_REMOVAL.md`",
         "target": "QT_REMOVAL.md",
         "kind": "relative",
-        "line": 22
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "QT_REMOVAL.agent.json",
         "kind": "relative",
-        "line": 22
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "`docs/THINKING_SPACE_DOCUMENT.md`",
         "target": "THINKING_SPACE_DOCUMENT.md",
         "kind": "relative",
-        "line": 23
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "THINKING_SPACE_DOCUMENT.agent.json",
         "kind": "relative",
-        "line": 23
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "`docs/WORD_SUPPORT.md`",
         "target": "WORD_SUPPORT.md",
         "kind": "relative",
-        "line": 24
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WORD_SUPPORT.agent.json",
         "kind": "relative",
-        "line": 24
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "`docs/Windows.md`",
         "target": "Windows.md",
         "kind": "relative",
-        "line": 25
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Windows.agent.json",
         "kind": "relative",
-        "line": 25
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "`docs/WindowsBuildAndRun.md`",
         "target": "WindowsBuildAndRun.md",
         "kind": "relative",
-        "line": 26
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WindowsBuildAndRun.agent.json",
         "kind": "relative",
-        "line": 26
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "`docs/XML_TREE_CRUD.md`",
         "target": "XML_TREE_CRUD.md",
         "kind": "relative",
-        "line": 27
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "XML_TREE_CRUD.agent.json",
         "kind": "relative",
-        "line": 27
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 28
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 28
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "`tests/fixtures/native-upgrade/README.md`",
         "target": "../tests/fixtures/native-upgrade/README.md",
         "kind": "relative",
-        "line": 29
+        "line": 27
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "mirrors/tests/fixtures/native-upgrade/README.agent.json",
+        "target": "Mirrors/Tests/Fixtures/Native-upgrade/README.agent.json",
         "kind": "relative",
-        "line": 29
+        "line": 27
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000008",
-        "columns": [
-          "Document",
-          "Agent JSON"
-        ],
-        "rows": [
-          [
-            "[`AGENT.md`](../AGENT.md)",
-            "[JSON](entrypoints/AGENT.agent.json)"
-          ],
-          [
-            "[`README.md`](../README.md)",
-            "[JSON](entrypoints/README.agent.json)"
-          ],
-          [
-            "[`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)",
-            "[JSON](entrypoints/THIRD_PARTY_NOTICES.agent.json)"
-          ],
-          [
-            "[`docs/ACROBAT_ABSORPTION.md`](ACROBAT_ABSORPTION.md)",
-            "[JSON](ACROBAT_ABSORPTION.agent.json)"
-          ],
-          [
-            "[`docs/API.md`](API.md)",
-            "[JSON](API.agent.json)"
-          ],
-          [
-            "[`docs/ARCHITECTURE.md`](ARCHITECTURE.md)",
-            "[JSON](ARCHITECTURE.agent.json)"
-          ],
-          [
-            "[`docs/DynamicLinking.md`](DynamicLinking.md)",
-            "[JSON](DynamicLinking.agent.json)"
-          ],
-          [
-            "[`docs/FILE_AUTHORSHIP.md`](FILE_AUTHORSHIP.md)",
-            "[JSON](FILE_AUTHORSHIP.agent.json)"
-          ],
-          [
-            "[`docs/HTML_BLOCK_CRUD.md`](HTML_BLOCK_CRUD.md)",
-            "[JSON](HTML_BLOCK_CRUD.agent.json)"
-          ],
-          [
-            "[`docs/ODF_SUPPORT.md`](ODF_SUPPORT.md)",
-            "[JSON](ODF_SUPPORT.agent.json)"
-          ],
-          [
-            "[`docs/PDF_SUPPORT.md`](PDF_SUPPORT.md)",
-            "[JSON](PDF_SUPPORT.agent.json)"
-          ],
-          [
-            "[`docs/PERFORMANCE.md`](PERFORMANCE.md)",
-            "[JSON](PERFORMANCE.agent.json)"
-          ],
-          [
-            "[`docs/QT_REMOVAL.md`](QT_REMOVAL.md)",
-            "[JSON](QT_REMOVAL.agent.json)"
-          ],
-          [
-            "[`docs/THINKING_SPACE_DOCUMENT.md`](THINKING_SPACE_DOCUMENT.md)",
-            "[JSON](THINKING_SPACE_DOCUMENT.agent.json)"
-          ],
-          [
-            "[`docs/WORD_SUPPORT.md`](WORD_SUPPORT.md)",
-            "[JSON](WORD_SUPPORT.agent.json)"
-          ],
-          [
-            "[`docs/Windows.md`](Windows.md)",
-            "[JSON](Windows.agent.json)"
-          ],
-          [
-            "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-            "[JSON](WindowsBuildAndRun.agent.json)"
-          ],
-          [
-            "[`docs/XML_TREE_CRUD.md`](XML_TREE_CRUD.md)",
-            "[JSON](XML_TREE_CRUD.agent.json)"
-          ],
-          [
-            "[`docs/documentation-structure.md`](documentation-structure.md)",
-            "[JSON](documentation-structure.agent.json)"
-          ],
-          [
-            "[`tests/fixtures/native-upgrade/README.md`](../tests/fixtures/native-upgrade/README.md)",
-            "[JSON](mirrors/tests/fixtures/native-upgrade/README.agent.json)"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

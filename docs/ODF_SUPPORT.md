@@ -5,10 +5,8 @@
 `WordDocumentReader`와 `WordDocumentWriter`는 확장자에 따라 OpenDocument
 텍스트 코덱을 선택한다.
 
-| 형식 | 읽기 | 쓰기 | 저장 구조 |
-| --- | --- | --- | --- |
-| `.odt` | 지원 | 지원 | ODF ZIP 패키지 |
-| `.fodt` | 지원 | 지원 | 단일 XML 문서 |
+- 형식: `.odt`; 읽기: 지원; 쓰기: 지원; 저장 구조: ODF ZIP 패키지
+- 형식: `.fodt`; 읽기: 지원; 쓰기: 지원; 저장 구조: 단일 XML 문서
 
 리더는 ODF 1.0부터 1.4 텍스트 문서의 공통 의미 부분을 읽고, 그보다 새롭거나 알 수
 없는 버전은 명시적 warning과 함께 best-effort로 처리한다. 네임스페이스와 문서 종류를
@@ -119,16 +117,14 @@ ODF 전용 item 결합 정보는 복원되지 않는다.
 
 ODF 메타데이터와 `WordDocument::metadata()` 키의 대응은 다음과 같다.
 
-| WordDocument 키 | ODF 요소 |
-| --- | --- |
-| `Title` | `dc:title` |
-| `Author` | `meta:initial-creator` |
-| `LastModifiedBy` | `dc:creator` |
-| `Subject` | `dc:subject` |
-| `Description` | `dc:description` |
-| `Keywords` | `meta:keyword` |
-| `Created` | `meta:creation-date` |
-| `Modified` | `dc:date` |
+- WordDocument 키: `Title`; ODF 요소: `dc:title`
+- WordDocument 키: `Author`; ODF 요소: `meta:initial-creator`
+- WordDocument 키: `LastModifiedBy`; ODF 요소: `dc:creator`
+- WordDocument 키: `Subject`; ODF 요소: `dc:subject`
+- WordDocument 키: `Description`; ODF 요소: `dc:description`
+- WordDocument 키: `Keywords`; ODF 요소: `meta:keyword`
+- WordDocument 키: `Created`; ODF 요소: `meta:creation-date`
+- WordDocument 키: `Modified`; ODF 요소: `dc:date`
 
 `meta:initial-creator`가 없는 입력에서는 `dc:creator`를 Author의 호환 fallback으로
 사용할 수 있다. ODF가 허용하는 여러 keyword나 사용자 정의 metadata는 현재 하나의
