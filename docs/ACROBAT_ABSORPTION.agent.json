@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/ACROBAT_ABSORPTION.md",
-    "sha256": "1740697f6281069fd6516f533a9b64e3dfd97363f4440206d46f58216a15b5fb",
-    "bytes": 9242,
-    "line_count": 145,
+    "sha256": "a309653818816cccadf291b430a23a41921ab626bf5a016f0c8f0eebe65f6e3a",
+    "bytes": 9313,
+    "line_count": 146,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -340,40 +340,47 @@
       "raw": "\n"
     },
     {
-      "id": "b000039",
       "kind": "paragraph",
       "start_line": 130,
-      "end_line": 135,
-      "raw": "The engineering contracts are recorded in the adjacent Acrobat project's\n`src/PdfOperations.cpp`, `tests/pdf_operations.cpp`,\n`evidence/pdf-verification.json` and `evidence/pdf-independent-verification.json`.\nThe iisacc-authored MIT counterpart notice is retained under\n`third_party/licenses/acrobat-counterpart/`. Adobe resources, binaries,\ndecompiler output and proprietary source were not copied into this SDK.\n"
+      "end_line": 136,
+      "raw": "The engineering contracts are recorded in the adjacent Acrobat project's\n`src/PdfOperations.cpp`, `tests/pdf_operations.cpp`,\n`evidence/pdf-verification.json` and `evidence/pdf-independent-verification.json`.\nThis module's adaptation is Apache-2.0. The iisacc-authored counterpart\nnotice is retained unchanged, still under the MIT terms, at\n`third_party/licenses/acrobat-counterpart/`. Adobe resources, binaries,\ndecompiler output and proprietary source were not copied into this SDK.\n",
+      "id": "b000039"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 136,
+      "start_line": 137,
       "end_line": 137,
-      "raw": "\n\n"
+      "raw": "\n"
     },
     {
       "id": "b000041",
-      "kind": "heading",
+      "kind": "blank",
       "start_line": 138,
       "end_line": 138,
+      "raw": "\n"
+    },
+    {
+      "id": "b000042",
+      "kind": "heading",
+      "start_line": 139,
+      "end_line": 139,
       "raw": "## Native dependency migration (0.4)\n",
       "level": 2,
       "title": "Native dependency migration (0.4)"
     },
     {
-      "id": "b000042",
+      "id": "b000043",
       "kind": "blank",
-      "start_line": 139,
-      "end_line": 139,
+      "start_line": 140,
+      "end_line": 140,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000044",
       "kind": "paragraph",
-      "start_line": 140,
-      "end_line": 145,
+      "start_line": 141,
+      "end_line": 146,
       "raw": "The complete module now uses C++23 standard types and open-source backends.\nThe full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml\nand persistence uses nlohmann/json. The markup algorithms retain the first-party\nrange/typed-attribute semantics described above. See [migration details](QT_REMOVAL.md)\nfor byte-string API changes, ABI compatibility, prior-file verification and the\nThinking Space schema-2 byte-diff encoding.\n"
     }
   ],
@@ -411,12 +418,12 @@
       "start_line": 107
     },
     {
-      "block_id": "b000041",
+      "block_id": "b000042",
       "parent_id": "b000001",
       "level": 2,
       "title": "Native dependency migration (0.4)",
       "anchor": "native-dependency-migration-04",
-      "start_line": 138
+      "start_line": 139
     }
   ],
   "indexes": {
@@ -443,6 +450,20 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000017",
+        "line": 48,
+        "text": "read-only fields, rich text, MaxLen-constrained fields and other field types are",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 56,
+        "text": "The native editor commits new bytes and snapshots only after serialization,",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000019",
         "line": 66,
         "text": "aggregate edits do not create a revision.",
@@ -450,8 +471,15 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000043",
-        "line": 141,
+        "block_id": "b000023",
+        "line": 71,
+        "text": "component exposes only standard types and embeds pinned static OSS archives:",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000044",
+        "line": 142,
         "text": "The full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -467,17 +495,17 @@
         "line": 105
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "migration details",
         "target": "QT_REMOVAL.md",
         "kind": "relative",
-        "line": 143
+        "line": 144
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

@@ -2,6 +2,9 @@
 
 # PDF 지원 계약
 
+독립 PDF 패키지는 공통 `iiSDKCore::Contracts`에 의존하며 파일 제공자와
+iiXml에는 의존하지 않는다. 설치 소비자는 iiSDKCore를 명시적으로 찾을 수 있어야 한다.
+
 <a id="first-class-editable-objects"></a>
 
 ## 최고 수준의 편집 가능한 객체
@@ -56,3 +59,10 @@ attachment payload mutation remains outside this contract. New manipulation
 methods refuse signed, encrypted and XFA inputs and validate full batches before
 committing changes. Text values are logical Unicode values; Unicode widget
 appearance rendering/font embedding is not claimed.
+
+---
+수정: Codex (GPT) · 2026-12-10 01:02 KST · 라이선스 충돌 및 PDF 공통 기반 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:02:00+09:00 | 제품 라이선스 서술, PDF 의존성과 문서 쌍 정합성 정리.

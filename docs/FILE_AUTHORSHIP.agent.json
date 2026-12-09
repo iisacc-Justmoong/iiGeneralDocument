@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "docs/FILE_AUTHORSHIP.md",
-    "sha256": "3a4c1b508c8067458d02272b6122b030b9edef45656990c8212f82197112d239",
-    "bytes": 8583,
+    "sha256": "36d000c76427e3b79671ebdcf2892fd7ec403c44cf18f46cec46fd33507847b5",
+    "bytes": 8590,
     "line_count": 70,
     "encoding": "utf-8",
     "language": "ko"
@@ -326,11 +326,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000035",
       "kind": "paragraph",
       "start_line": 51,
       "end_line": 51,
-      "raw": "작성자와 파일 처리는 동일한 MIT의 형제 프로젝트 `iiFileProvider::Native`가 소유한다. JSON은 nlohmann/json, Unicode 정규화는 utf8proc, 시간·문자열·파일 인터페이스는 C++23 표준 타입을 사용한다. 공개 모델의 ABI 버전은 0.4이므로 기존 전체 모듈 소비자는 재빌드한다. 이전 프로필 및 장부의 형식과 내용은 유지되며 Qt 의존성은 없다.\n"
+      "raw": "작성자와 파일 처리는 동일한 Apache-2.0의 형제 프로젝트 `iiFileProvider::Native`가 소유한다. JSON은 nlohmann/json, Unicode 정규화는 utf8proc, 시간·문자열·파일 인터페이스는 C++23 표준 타입을 사용한다. 공개 모델의 ABI 버전은 0.4이므로 기존 전체 모듈 소비자는 재빌드한다. 이전 프로필 및 장부의 형식과 내용은 유지되며 Qt 의존성은 없다.\n",
+      "id": "b000035"
     },
     {
       "id": "b000036",
@@ -364,11 +364,18 @@
       "id": "b000040",
       "kind": "blank",
       "start_line": 56,
-      "end_line": 57,
-      "raw": "\n\n"
+      "end_line": 56,
+      "raw": "\n"
     },
     {
       "id": "b000041",
+      "kind": "blank",
+      "start_line": 57,
+      "end_line": 57,
+      "raw": "\n"
+    },
+    {
+      "id": "b000042",
       "kind": "heading",
       "start_line": 58,
       "end_line": 58,
@@ -377,28 +384,35 @@
       "title": "Native dependency migration (0.4)"
     },
     {
-      "id": "b000042",
+      "id": "b000043",
       "kind": "blank",
       "start_line": 59,
       "end_line": 59,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000044",
       "kind": "paragraph",
       "start_line": 60,
       "end_line": 65,
       "raw": "The complete module now uses C++23 standard types and open-source backends.\nThe full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml\nand persistence uses nlohmann/json. The markup algorithms retain the first-party\nrange/typed-attribute semantics described above. See [migration details](QT_REMOVAL.md)\nfor byte-string API changes, ABI compatibility, prior-file verification and the\nThinking Space schema-2 byte-diff encoding.\n"
     },
     {
-      "id": "b000044",
+      "id": "b000045",
       "kind": "blank",
       "start_line": 66,
-      "end_line": 67,
-      "raw": "\n\n"
+      "end_line": 66,
+      "raw": "\n"
     },
     {
-      "id": "b000045",
+      "id": "b000046",
+      "kind": "blank",
+      "start_line": 67,
+      "end_line": 67,
+      "raw": "\n"
+    },
+    {
+      "id": "b000047",
       "kind": "heading",
       "start_line": 68,
       "end_line": 68,
@@ -407,14 +421,14 @@
       "title": "검증 리소스"
     },
     {
-      "id": "b000046",
+      "id": "b000048",
       "kind": "blank",
       "start_line": 69,
       "end_line": 69,
       "raw": "\n"
     },
     {
-      "id": "b000047",
+      "id": "b000049",
       "kind": "paragraph",
       "start_line": 70,
       "end_line": 70,
@@ -455,7 +469,7 @@
       "start_line": 49
     },
     {
-      "block_id": "b000041",
+      "block_id": "b000042",
       "parent_id": "b000003",
       "level": 2,
       "title": "Native dependency migration (0.4)",
@@ -463,7 +477,7 @@
       "start_line": 58
     },
     {
-      "block_id": "b000045",
+      "block_id": "b000047",
       "parent_id": "b000003",
       "level": 2,
       "title": "검증 리소스",
@@ -474,14 +488,21 @@
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000043",
+        "block_id": "b000027",
+        "line": 43,
+        "text": "마크업 엔벨로프는 파일의 끝에서 `\\n<!--iisacc:authorship:v1:BASE64-->` 입니다. 표준 기본64 는 `--` 를 XML 주석에 도입할 수 없습니다. 원시 `html()` 와 `xml()` 는 변경되지 않는 오프셋을 가진 정확한 편집 가능한 본문으로 남아 있습니다. 파일 사용자는 귀속을 유지하려면 `toFileBytes` / `fromFileBytes` 를 사용해야 합니다. 잘못된 형식, 중복 또는 미래 버전 작성된 주석은 안전하게 거부한다 합니다. 외부 편집자는 사용자 정의 속성/주석을 제거할 수 있으므로 이러한 테스트된 경로 밖의 보존은 가정하지 않습니다",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000044",
         "line": 61,
         "text": "The full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000047",
+        "block_id": "b000049",
         "line": 70,
         "text": "작성자 메타데이터 자동 테스트의 임시 문서는 `resources/` 아래 고유 디렉터리에 만들고 테스트 종료 시 정리한다. 기존 자산이나 빌드 캐시를 삭제하지 않는다.",
         "basis": "lexical_match",
@@ -498,7 +519,7 @@
         "line": 41
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "migration details",
         "target": "QT_REMOVAL.md",
         "kind": "relative",
@@ -508,7 +529,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

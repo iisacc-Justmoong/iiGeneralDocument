@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "e398c2523bb55a15d0b04b8708c4cfb67a33952a4964b62f303b0c70655affb8",
-    "bytes": 8034,
-    "line_count": 155,
+    "sha256": "e84a1dd73a35379978ff351a335259606ae157175753b53a7384040f5b3f232f",
+    "bytes": 8546,
+    "line_count": 170,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -91,39 +91,46 @@
       "id": "b000010",
       "kind": "blank",
       "start_line": 20,
-      "end_line": 21,
-      "raw": "\n\n"
+      "end_line": 20,
+      "raw": "\n"
     },
     {
       "id": "b000011",
+      "kind": "blank",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "\n"
+    },
+    {
+      "id": "b000012",
       "kind": "paragraph",
       "start_line": 22,
       "end_line": 25,
       "raw": "`iiGeneralDocument` is a native C++23 document library with standard public types\nand open-source format backends. Version 0.4 removes Qt from the entire library,\nincluding file access, author metadata, Word XML, JSON persistence, conversion\nprocesses, tests and installed consumers.\n"
     },
     {
-      "id": "b000012",
+      "id": "b000013",
       "kind": "blank",
       "start_line": 26,
       "end_line": 26,
       "raw": "\n"
     },
     {
-      "id": "b000013",
+      "id": "b000014",
       "kind": "paragraph",
       "start_line": 27,
       "end_line": 27,
       "raw": "It provides:\n"
     },
     {
-      "id": "b000014",
+      "id": "b000015",
       "kind": "blank",
       "start_line": 28,
       "end_line": 28,
       "raw": "\n"
     },
     {
-      "id": "b000015",
+      "id": "b000016",
       "kind": "list",
       "start_line": 29,
       "end_line": 46,
@@ -177,14 +184,14 @@
       ]
     },
     {
-      "id": "b000016",
+      "id": "b000017",
       "kind": "blank",
       "start_line": 47,
       "end_line": 47,
       "raw": "\n"
     },
     {
-      "id": "b000017",
+      "id": "b000018",
       "kind": "heading",
       "start_line": 48,
       "end_line": 48,
@@ -193,42 +200,42 @@
       "title": "Build and install"
     },
     {
-      "id": "b000018",
+      "id": "b000019",
       "kind": "blank",
       "start_line": 49,
       "end_line": 49,
       "raw": "\n"
     },
     {
-      "id": "b000019",
+      "id": "b000020",
       "kind": "paragraph",
       "start_line": 50,
       "end_line": 55,
       "raw": "Install iiXml with its Qt-free `iiXmlMarkup` package first. From\n`Workspace/SDK/iiGeneralDocument`, run `./install.sh`. It builds the\nstandard-only `iiFileProvider::Native` component, configures and tests the full\nlibrary in `build/`, installs to `~/.local/SDK/iiGeneralDocument`, and compiles/runs\nan actual installed consumer with Qt and the legacy provider packages disabled.\nNo Qt kit is required. All generated files stay inside each repository's `build/`.\n"
     },
     {
-      "id": "b000020",
+      "id": "b000021",
       "kind": "blank",
       "start_line": 56,
       "end_line": 56,
       "raw": "\n"
     },
     {
-      "id": "b000021",
+      "id": "b000022",
       "kind": "paragraph",
       "start_line": 57,
       "end_line": 59,
       "raw": "Direct configuration requires the Native provider and the Qt-free `iiXmlMarkup`\npackage. Install iiXml first (or supply its package path through CMake); the\ninstaller supplies the provider from `Workspace/SDK/iiFileProvider/Native`:\n"
     },
     {
-      "id": "b000022",
+      "id": "b000023",
       "kind": "blank",
       "start_line": 60,
       "end_line": 60,
       "raw": "\n"
     },
     {
-      "id": "b000023",
+      "id": "b000024",
       "kind": "fenced_code",
       "start_line": 61,
       "end_line": 71,
@@ -238,28 +245,28 @@
       "closed": true
     },
     {
-      "id": "b000024",
+      "id": "b000025",
       "kind": "blank",
       "start_line": 72,
       "end_line": 72,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000026",
       "kind": "paragraph",
       "start_line": 73,
       "end_line": 78,
       "raw": "The default top-level install prefix is `~/.local/SDK/iiGeneralDocument`; an\nexplicit `CMAKE_INSTALL_PREFIX` is respected. The installer accepts\n`IIGENERALDOCUMENT_INSTALL_PREFIX` and `IIGENERALDOCUMENT_LOCAL_LIBRARY_ROOT`.\nInstalled packages discover the Native provider alongside the SDK or under that\nSDK root. Imported targets also handle macOS runtime lookup when `LIBRARY_PATH`\nmakes package directories implicit to the linker.\n"
     },
     {
-      "id": "b000026",
+      "id": "b000027",
       "kind": "blank",
       "start_line": 79,
       "end_line": 79,
       "raw": "\n"
     },
     {
-      "id": "b000027",
+      "id": "b000028",
       "kind": "heading",
       "start_line": 80,
       "end_line": 80,
@@ -268,14 +275,14 @@
       "title": "Consume the SDK"
     },
     {
-      "id": "b000028",
+      "id": "b000029",
       "kind": "blank",
       "start_line": 81,
       "end_line": 81,
       "raw": "\n"
     },
     {
-      "id": "b000029",
+      "id": "b000030",
       "kind": "fenced_code",
       "start_line": 82,
       "end_line": 85,
@@ -285,42 +292,42 @@
       "closed": true
     },
     {
-      "id": "b000030",
+      "id": "b000031",
       "kind": "blank",
       "start_line": 86,
       "end_line": 86,
       "raw": "\n"
     },
     {
-      "id": "b000031",
+      "id": "b000032",
       "kind": "paragraph",
       "start_line": 87,
       "end_line": 91,
       "raw": "Include `<iiGeneralDocument/iiGeneralDocument.h>`. The full target publicly links\nonly `iiFileProvider::Native` and `iiGeneralDocument::Pdf`. Public author APIs use\n`iiFileProvider::native`; HTML/XML/Thinking Space file bytes are `std::string` and\n`std::string_view`. Version 0.4 is a new full-module ABI; existing clients rebuild.\nSee [migration and dependency boundaries](docs/QT_REMOVAL.md).\n"
     },
     {
-      "id": "b000032",
+      "id": "b000033",
       "kind": "blank",
       "start_line": 92,
       "end_line": 92,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000034",
       "kind": "paragraph",
       "start_line": 93,
       "end_line": 93,
       "raw": "For the independent PDF byte/object component:\n"
     },
     {
-      "id": "b000034",
+      "id": "b000035",
       "kind": "blank",
       "start_line": 94,
       "end_line": 94,
       "raw": "\n"
     },
     {
-      "id": "b000035",
+      "id": "b000036",
       "kind": "fenced_code",
       "start_line": 95,
       "end_line": 98,
@@ -330,184 +337,212 @@
       "closed": true
     },
     {
-      "id": "b000036",
+      "id": "b000037",
       "kind": "blank",
       "start_line": 99,
       "end_line": 99,
       "raw": "\n"
     },
     {
-      "id": "b000037",
       "kind": "paragraph",
       "start_line": 100,
-      "end_line": 102,
-      "raw": "Include `<iiGeneralDocument/Pdf/Objects.h>`. A PDF-only build uses\n`-DIIGENERALDOCUMENT_PDF_ONLY=ON` with a build directory such as\n`build/pdf-native`. This component has no provider dependency.\n"
-    },
-    {
-      "id": "b000038",
-      "kind": "blank",
-      "start_line": 103,
       "end_line": 103,
-      "raw": "\n"
+      "raw": "Include `<iiGeneralDocument/Pdf/Objects.h>`. A PDF-only build uses\n`-DIIGENERALDOCUMENT_PDF_ONLY=ON` with a build directory such as\n`build/pdf-native`. This component depends on iiSDKCore Contracts and has no\nfile-provider dependency.\n",
+      "id": "b000038"
     },
     {
       "id": "b000039",
-      "kind": "heading",
+      "kind": "blank",
       "start_line": 104,
       "end_line": 104,
+      "raw": "\n"
+    },
+    {
+      "id": "b000040",
+      "kind": "heading",
+      "start_line": 105,
+      "end_line": 105,
       "raw": "## Backends and tests\n",
       "level": 2,
       "title": "Backends and tests"
     },
     {
-      "id": "b000040",
-      "kind": "blank",
-      "start_line": 105,
-      "end_line": 105,
-      "raw": "\n"
-    },
-    {
       "id": "b000041",
-      "kind": "paragraph",
+      "kind": "blank",
       "start_line": 106,
-      "end_line": 112,
-      "raw": "Private backends are QPDF 12.3.2, zlib 1.3.1, libjpeg-turbo 3.2.0, libzip 1.11.4,\npugixml 1.16 and nlohmann/json 3.12.0. Native author normalization uses utf8proc\n2.11.3. Release sources/licenses are pinned; local vendored files and archives are\nSHA-256 checked during configuration. Upstream C libraries keep their own language;\nauthored library and test code is C++23 without compiler extensions. Optional\n`IIGENERALDOCUMENT_USE_SYSTEM_LIBZIP=ON` uses an installed libzip package.\nLibreOffice is needed only for legacy `.doc` conversion and interoperability tests.\n"
+      "end_line": 106,
+      "raw": "\n"
     },
     {
       "id": "b000042",
-      "kind": "blank",
-      "start_line": 113,
+      "kind": "paragraph",
+      "start_line": 107,
       "end_line": 113,
-      "raw": "\n"
+      "raw": "Private backends are QPDF 12.3.2, zlib 1.3.1, libjpeg-turbo 3.2.0, libzip 1.11.4,\npugixml 1.16 and nlohmann/json 3.12.0. Native author normalization uses utf8proc\n2.11.3. Release sources/licenses are pinned; local vendored files and archives are\nSHA-256 checked during configuration. Upstream C libraries keep their own language;\nauthored library and test code is C++23 without compiler extensions. Optional\n`IIGENERALDOCUMENT_USE_SYSTEM_LIBZIP=ON` uses an installed libzip package.\nLibreOffice is needed only for legacy `.doc` conversion and interoperability tests.\n"
     },
     {
       "id": "b000043",
-      "kind": "paragraph",
+      "kind": "blank",
       "start_line": 114,
-      "end_line": 120,
-      "raw": "The tests cover document mutation, format round trips, authorship, malformed input,\natomic writes/permissions, symbol isolation, installed package use, actual\nLibreOffice interoperability, prior-file migration and absence of Qt dependencies.\nUse `-DIIGENERALDOCUMENT_SANITIZERS=ON` for full AddressSanitizer/UndefinedBehaviorSanitizer\nvalidation, or `IIGENERALDOCUMENT_PDF_SANITIZERS=ON` for the PDF component alone.\nBuild output and platform execution establish different guarantees: each target\nplatform still needs native execution before it is considered verified.\n"
+      "end_line": 114,
+      "raw": "\n"
     },
     {
       "id": "b000044",
-      "kind": "blank",
-      "start_line": 121,
+      "kind": "paragraph",
+      "start_line": 115,
       "end_line": 121,
-      "raw": "\n"
+      "raw": "The tests cover document mutation, format round trips, authorship, malformed input,\natomic writes/permissions, symbol isolation, installed package use, actual\nLibreOffice interoperability, prior-file migration and absence of Qt dependencies.\nUse `-DIIGENERALDOCUMENT_SANITIZERS=ON` for full AddressSanitizer/UndefinedBehaviorSanitizer\nvalidation, or `IIGENERALDOCUMENT_PDF_SANITIZERS=ON` for the PDF component alone.\nBuild output and platform execution establish different guarantees: each target\nplatform still needs native execution before it is considered verified.\n"
     },
     {
       "id": "b000045",
-      "kind": "paragraph",
+      "kind": "blank",
       "start_line": 122,
-      "end_line": 126,
-      "raw": "See [API](docs/API.md), [architecture](docs/ARCHITECTURE.md),\n[PDF](docs/PDF_SUPPORT.md), [Word](docs/WORD_SUPPORT.md), [ODF](docs/ODF_SUPPORT.md),\n[HTML](docs/HTML_BLOCK_CRUD.md), [XML](docs/XML_TREE_CRUD.md),\n[Thinking Space](docs/THINKING_SPACE_DOCUMENT.md) and\n[Acrobat feature absorption](docs/ACROBAT_ABSORPTION.md).\n"
+      "end_line": 122,
+      "raw": "\n"
     },
     {
       "id": "b000046",
-      "kind": "blank",
-      "start_line": 127,
+      "kind": "paragraph",
+      "start_line": 123,
       "end_line": 127,
-      "raw": "\n"
+      "raw": "See [API](docs/API.md), [architecture](docs/ARCHITECTURE.md),\n[PDF](docs/PDF_SUPPORT.md), [Word](docs/WORD_SUPPORT.md), [ODF](docs/ODF_SUPPORT.md),\n[HTML](docs/HTML_BLOCK_CRUD.md), [XML](docs/XML_TREE_CRUD.md),\n[Thinking Space](docs/THINKING_SPACE_DOCUMENT.md) and\n[Acrobat feature absorption](docs/ACROBAT_ABSORPTION.md).\n"
     },
     {
       "id": "b000047",
-      "kind": "paragraph",
+      "kind": "blank",
       "start_line": 128,
-      "end_line": 130,
-      "raw": "The enclosing SDK is licensed under Apache 2.0. Full dependency\nlicenses are shipped with the installation; see [notices](THIRD_PARTY_NOTICES.md).\nNo Adobe proprietary source, extracted resources or runtime is included.\n"
+      "end_line": 128,
+      "raw": "\n"
     },
     {
-      "id": "b000048",
-      "kind": "blank",
-      "start_line": 131,
+      "kind": "paragraph",
+      "start_line": 129,
       "end_line": 131,
-      "raw": "\n"
+      "raw": "This module is Apache-2.0. Full dependency\nlicenses are shipped with the installation; see [notices](THIRD_PARTY_NOTICES.md).\nNo Adobe proprietary source, extracted resources or runtime is included.\n",
+      "id": "b000048"
     },
     {
       "id": "b000049",
-      "kind": "paragraph",
-      "start_line": 132,
-      "end_line": 138,
-      "raw": "MSVC builds link the bundled libjpeg-turbo archive as `jpeg-static.lib`, matching\nthe upstream Windows target name. The installed consumer test puts the package's\nown `bin/` first on Windows to exercise the installed DLLs.\nBoth full-module and PDF-only installed consumers inherit the SDK build\nconfiguration so MSVC runtime and standard-library layouts match the DLLs.\nWindows legacy Word conversion prefers LibreOffice's console launcher\n`soffice.com` so the native process boundary can capture completion and errors.\n"
-    },
-    {
-      "id": "b000050",
       "kind": "blank",
-      "start_line": 139,
-      "end_line": 139,
+      "start_line": 132,
+      "end_line": 132,
       "raw": "\n"
     },
     {
+      "id": "b000050",
+      "kind": "paragraph",
+      "start_line": 133,
+      "end_line": 139,
+      "raw": "MSVC builds link the bundled libjpeg-turbo archive as `jpeg-static.lib`, matching\nthe upstream Windows target name. The installed consumer test puts the package's\nown `bin/` first on Windows to exercise the installed DLLs.\nBoth full-module and PDF-only installed consumers inherit the SDK build\nconfiguration so MSVC runtime and standard-library layouts match the DLLs.\nWindows legacy Word conversion prefers LibreOffice's console launcher\n`soffice.com` so the native process boundary can capture completion and errors.\n"
+    },
+    {
       "id": "b000051",
-      "kind": "heading",
+      "kind": "blank",
       "start_line": 140,
       "end_line": 140,
+      "raw": "\n"
+    },
+    {
+      "id": "b000052",
+      "kind": "heading",
+      "start_line": 141,
+      "end_line": 141,
       "raw": "## License\n",
       "level": 2,
       "title": "License"
     },
     {
-      "id": "b000052",
-      "kind": "blank",
-      "start_line": 141,
-      "end_line": 141,
-      "raw": "\n"
-    },
-    {
       "id": "b000053",
-      "kind": "paragraph",
+      "kind": "blank",
       "start_line": 142,
       "end_line": 142,
-      "raw": "SPDX-License-Identifier: Apache-2.0\n"
+      "raw": "\n"
     },
     {
       "id": "b000054",
-      "kind": "blank",
+      "kind": "paragraph",
       "start_line": 143,
       "end_line": 143,
-      "raw": "\n"
+      "raw": "SPDX-License-Identifier: Apache-2.0\n"
     },
     {
       "id": "b000055",
-      "kind": "paragraph",
-      "start_line": 144,
-      "end_line": 146,
-      "raw": "The original code and documentation in this repository are licensed under the\n[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model\nweights retain their respective licenses.\n"
-    },
-    {
-      "id": "b000056",
       "kind": "blank",
-      "start_line": 147,
-      "end_line": 147,
+      "start_line": 144,
+      "end_line": 144,
       "raw": "\n"
     },
     {
-      "id": "b000057",
-      "kind": "html",
-      "start_line": 148,
-      "end_line": 148,
-      "raw": "<!-- workspace-docs:readme:start -->\n"
-    },
-    {
-      "id": "b000058",
-      "kind": "heading",
-      "start_line": 149,
+      "id": "b000056",
+      "kind": "paragraph",
+      "start_line": 145,
       "end_line": 149,
-      "raw": "## Documentation entry points\n",
-      "level": 2,
-      "title": "Documentation entry points"
+      "raw": "This module is licensed under the\n[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).\nThe copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this\ndistribution is in [NOTICE](NOTICE). The Korean statement of the same policy\nis [docs/License.md](docs/License.md).\n"
     },
     {
-      "id": "b000059",
+      "id": "b000057",
       "kind": "blank",
       "start_line": 150,
       "end_line": 150,
       "raw": "\n"
     },
     {
-      "id": "b000060",
-      "kind": "list",
+      "kind": "paragraph",
       "start_line": 151,
+      "end_line": 151,
+      "raw": "Each product is governed by its own license documentation.\n",
+      "id": "b000058"
+    },
+    {
+      "id": "b000059",
+      "kind": "blank",
+      "start_line": 152,
+      "end_line": 152,
+      "raw": "\n"
+    },
+    {
+      "id": "b000060",
+      "kind": "paragraph",
+      "start_line": 153,
       "end_line": 154,
+      "raw": "Third-party and vendored code, libraries, fonts, tools, and model weights\nkeep their original licenses.\n"
+    },
+    {
+      "id": "b000061",
+      "kind": "blank",
+      "start_line": 155,
+      "end_line": 155,
+      "raw": "\n"
+    },
+    {
+      "id": "b000062",
+      "kind": "html",
+      "start_line": 156,
+      "end_line": 156,
+      "raw": "<!-- workspace-docs:readme:start -->\n"
+    },
+    {
+      "id": "b000063",
+      "kind": "heading",
+      "start_line": 157,
+      "end_line": 157,
+      "raw": "## Documentation entry points\n",
+      "level": 2,
+      "title": "Documentation entry points"
+    },
+    {
+      "id": "b000064",
+      "kind": "blank",
+      "start_line": 158,
+      "end_line": 158,
+      "raw": "\n"
+    },
+    {
+      "id": "b000065",
+      "kind": "list",
+      "start_line": 159,
+      "end_line": 162,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -533,11 +568,69 @@
       ]
     },
     {
-      "id": "b000061",
+      "id": "b000066",
       "kind": "html",
-      "start_line": 155,
-      "end_line": 155,
+      "start_line": 163,
+      "end_line": 163,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000067",
+      "kind": "blank",
+      "start_line": 164,
+      "end_line": 164,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 165,
+      "end_line": 165,
+      "raw": "---\n",
+      "id": "b000068"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 166,
+      "end_line": 166,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:02 KST · 라이선스 충돌 및 PDF 공통 기반 정리\n",
+      "id": "b000069"
+    },
+    {
+      "id": "b000070",
+      "kind": "blank",
+      "start_line": 167,
+      "end_line": 167,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 168,
+      "end_line": 168,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000071"
+    },
+    {
+      "id": "b000072",
+      "kind": "blank",
+      "start_line": 169,
+      "end_line": 169,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 170,
+      "end_line": 170,
+      "raw": "- 변경: Codex | 2026-12-10T01:02:00+09:00 | 제품 라이선스 서술, PDF 의존성과 문서 쌍 정합성 정리.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:02:00+09:00 | 제품 라이선스 서술, PDF 의존성과 문서 쌍 정합성 정리.",
+          "checked": null
+        }
+      ],
+      "id": "b000073"
     }
   ],
   "outline": [
@@ -550,7 +643,7 @@
       "start_line": 1
     },
     {
-      "block_id": "b000017",
+      "block_id": "b000018",
       "parent_id": "b000001",
       "level": 2,
       "title": "Build and install",
@@ -558,7 +651,7 @@
       "start_line": 48
     },
     {
-      "block_id": "b000027",
+      "block_id": "b000028",
       "parent_id": "b000001",
       "level": 2,
       "title": "Consume the SDK",
@@ -566,43 +659,86 @@
       "start_line": 80
     },
     {
-      "block_id": "b000039",
+      "block_id": "b000040",
       "parent_id": "b000001",
       "level": 2,
       "title": "Backends and tests",
       "anchor": "backends-and-tests",
-      "start_line": 104
+      "start_line": 105
     },
     {
-      "block_id": "b000051",
+      "block_id": "b000052",
       "parent_id": "b000001",
       "level": 2,
       "title": "License",
       "anchor": "license",
-      "start_line": 140
+      "start_line": 141
     },
     {
-      "block_id": "b000058",
+      "block_id": "b000063",
       "parent_id": "b000001",
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 149
+      "start_line": 157
+    },
+    {
+      "block_id": "b000071",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 168
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000019",
+        "block_id": "b000020",
+        "line": 52,
+        "text": "standard-only `iiFileProvider::Native` component, configures and tests the full",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000020",
         "line": 55,
         "text": "No Qt kit is required. All generated files stay inside each repository's `build/`.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000032",
+        "line": 88,
+        "text": "only `iiFileProvider::Native` and `iiGeneralDocument::Pdf`. Public author APIs use",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000038",
+        "line": 100,
+        "text": "Include `<iiGeneralDocument/Pdf/Objects.h>`. A PDF-only build uses",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000042",
+        "line": 113,
+        "text": "LibreOffice is needed only for legacy `.doc` conversion and interoperability tests.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000050",
+        "line": 136,
+        "text": "Both full-module and PDF-only installed consumers inherit the SDK build",
         "basis": "lexical_match",
         "context": "paragraph"
       }
     ],
     "commands": [
       {
-        "block_id": "b000023",
+        "block_id": "b000024",
         "language": "sh",
         "code": "cmake -S ../iiFileProvider/Native -B ../iiFileProvider/build/native -G Ninja \\\n  -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=\"$HOME/.local/SDK/iiFileProvider\"\ncmake --build ../iiFileProvider/build/native --parallel 4\nctest --test-dir ../iiFileProvider/build/native --output-on-failure\ncmake --install ../iiFileProvider/build/native\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \\\n  -DCMAKE_DISABLE_FIND_PACKAGE_Qt6=TRUE\ncmake --build build --parallel 4\nctest --test-dir build --output-on-failure\n"
       }
@@ -616,115 +752,129 @@
         "line": 10
       },
       {
-        "block_id": "b000031",
+        "block_id": "b000032",
         "label": "migration and dependency boundaries",
         "target": "docs/QT_REMOVAL.md",
         "kind": "relative",
         "line": 91
       },
       {
-        "block_id": "b000045",
+        "block_id": "b000046",
         "label": "API",
         "target": "docs/API.md",
         "kind": "relative",
-        "line": 122
+        "line": 123
       },
       {
-        "block_id": "b000045",
+        "block_id": "b000046",
         "label": "architecture",
         "target": "docs/ARCHITECTURE.md",
         "kind": "relative",
-        "line": 122
+        "line": 123
       },
       {
-        "block_id": "b000045",
+        "block_id": "b000046",
         "label": "PDF",
         "target": "docs/PDF_SUPPORT.md",
         "kind": "relative",
-        "line": 123
+        "line": 124
       },
       {
-        "block_id": "b000045",
+        "block_id": "b000046",
         "label": "Word",
         "target": "docs/WORD_SUPPORT.md",
         "kind": "relative",
-        "line": 123
+        "line": 124
       },
       {
-        "block_id": "b000045",
+        "block_id": "b000046",
         "label": "ODF",
         "target": "docs/ODF_SUPPORT.md",
         "kind": "relative",
-        "line": 123
+        "line": 124
       },
       {
-        "block_id": "b000045",
+        "block_id": "b000046",
         "label": "HTML",
         "target": "docs/HTML_BLOCK_CRUD.md",
-        "kind": "relative",
-        "line": 124
-      },
-      {
-        "block_id": "b000045",
-        "label": "XML",
-        "target": "docs/XML_TREE_CRUD.md",
-        "kind": "relative",
-        "line": 124
-      },
-      {
-        "block_id": "b000045",
-        "label": "Thinking Space",
-        "target": "docs/THINKING_SPACE_DOCUMENT.md",
         "kind": "relative",
         "line": 125
       },
       {
-        "block_id": "b000045",
-        "label": "Acrobat feature absorption",
-        "target": "docs/ACROBAT_ABSORPTION.md",
+        "block_id": "b000046",
+        "label": "XML",
+        "target": "docs/XML_TREE_CRUD.md",
+        "kind": "relative",
+        "line": 125
+      },
+      {
+        "block_id": "b000046",
+        "label": "Thinking Space",
+        "target": "docs/THINKING_SPACE_DOCUMENT.md",
         "kind": "relative",
         "line": 126
       },
       {
-        "block_id": "b000047",
+        "block_id": "b000046",
+        "label": "Acrobat feature absorption",
+        "target": "docs/ACROBAT_ABSORPTION.md",
+        "kind": "relative",
+        "line": 127
+      },
+      {
+        "block_id": "b000048",
         "label": "notices",
         "target": "THIRD_PARTY_NOTICES.md",
         "kind": "relative",
-        "line": 129
+        "line": 130
       },
       {
-        "block_id": "b000055",
-        "label": "Apache License 2.0",
+        "block_id": "b000056",
+        "label": "Apache License, Version 2.0",
         "target": "LICENSE",
         "kind": "relative",
-        "line": 145
+        "line": 146
       },
       {
-        "block_id": "b000060",
+        "block_id": "b000056",
+        "label": "NOTICE",
+        "target": "NOTICE",
+        "kind": "relative",
+        "line": 148
+      },
+      {
+        "block_id": "b000056",
+        "label": "docs/License.md",
+        "target": "docs/License.md",
+        "kind": "relative",
+        "line": 149
+      },
+      {
+        "block_id": "b000065",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 152
+        "line": 160
       },
       {
-        "block_id": "b000060",
+        "block_id": "b000065",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 153
+        "line": 161
       },
       {
-        "block_id": "b000060",
+        "block_id": "b000065",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 154
+        "line": 162
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

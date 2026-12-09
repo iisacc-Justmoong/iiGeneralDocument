@@ -48,7 +48,7 @@ target_include_directories(iiGeneralDocumentPdf
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated-pdf>
            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
-target_link_libraries(iiGeneralDocumentPdf PRIVATE
+target_link_libraries(iiGeneralDocumentPdf PUBLIC iiSDKCore::Contracts PRIVATE
     iiGeneralDocumentPdfQpdf iiGeneralDocumentPdfJpeg iiGeneralDocumentPdfZlib)
 if(APPLE)
     target_link_directories(iiGeneralDocumentPdf PRIVATE "${IIGENERALDOCUMENT_PDF_DEP_PREFIX}/lib")
@@ -97,6 +97,8 @@ if(IIGENERALDOCUMENT_PDF_ONLY)
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/iiGeneralDocument)
     install(FILES README.md THIRD_PARTY_NOTICES.md docs/ACROBAT_ABSORPTION.md
         DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/iiGeneralDocument)
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE" "${CMAKE_CURRENT_SOURCE_DIR}/NOTICE"
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/iiGeneralDocument)
 endif()
 if(BUILD_TESTING)
     add_executable(iiGeneralDocumentPdfObjectsTest tests/PdfObjectsTest.cpp)
@@ -125,6 +127,8 @@ if(BUILD_TESTING)
         add_test(NAME iiGeneralDocument.PdfObjects.InstallConsumer
             COMMAND ${CMAKE_COMMAND}
                 "-DIIGENERALDOCUMENT_CONFIG=$<CONFIG>"
+                "-DIIGENERALDOCUMENT_CORE_DIR=${iiSDKCore_DIR}"
+                "-DIIGENERALDOCUMENT_DATADIR=${CMAKE_INSTALL_DATADIR}"
                 -DIIGENERALDOCUMENT_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}
                 -DIIGENERALDOCUMENT_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}
                 -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/PdfInstallConsumerTest.cmake)
