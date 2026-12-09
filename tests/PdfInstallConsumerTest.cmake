@@ -9,6 +9,17 @@ if(NOT _result EQUAL 0)
     file(REMOVE_RECURSE "${work}")
     message(FATAL_ERROR "PDF package staging failed: ${_output}\n${_error}")
 endif()
+foreach(_license IN ITEMS LICENSE NOTICE)
+    set(_installed "${stage}/${IIGENERALDOCUMENT_DATADIR}/licenses/iiGeneralDocument/${_license}")
+    if(NOT EXISTS "${_installed}")
+        message(FATAL_ERROR "Installed PDF package is missing ${_license}")
+    endif()
+    file(SHA256 "${IIGENERALDOCUMENT_SOURCE_DIR}/${_license}" _source_hash)
+    file(SHA256 "${_installed}" _installed_hash)
+    if(NOT _source_hash STREQUAL _installed_hash)
+        message(FATAL_ERROR "Installed PDF package changed ${_license}")
+    endif()
+endforeach()
 set(_environment "${CMAKE_COMMAND}" -E env "CPATH=${IIGENERALDOCUMENT_SOURCE_DIR}/tests/foreign-headers" --unset=CPLUS_INCLUDE_PATH
     --unset=C_INCLUDE_PATH --unset=DYLD_LIBRARY_PATH --unset=DYLD_FALLBACK_LIBRARY_PATH)
 foreach(_case IN ITEMS staged relocated)
@@ -20,7 +31,8 @@ foreach(_case IN ITEMS staged relocated)
     endif()
     execute_process(COMMAND ${_environment} "LIBRARY_PATH=${_prefix}/lib" "${CMAKE_COMMAND}"
         -S "${IIGENERALDOCUMENT_SOURCE_DIR}/tests/pdf-consumer" -B "${test_root}/${_case}-build"
-        -G Ninja "-DCMAKE_PREFIX_PATH=${_prefix}" "-DCMAKE_BUILD_TYPE=${IIGENERALDOCUMENT_CONFIG}"
+        -G Ninja "-DCMAKE_PREFIX_PATH=${_prefix}" "-DiiSDKCore_DIR=${IIGENERALDOCUMENT_CORE_DIR}"
+        "-DCMAKE_BUILD_TYPE=${IIGENERALDOCUMENT_CONFIG}"
         RESULT_VARIABLE _result OUTPUT_VARIABLE _output ERROR_VARIABLE _error)
     if(NOT _result EQUAL 0)
         file(REMOVE_RECURSE "${work}")

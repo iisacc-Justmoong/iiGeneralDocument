@@ -8,12 +8,10 @@
 
 대상 또는 소스 확장에 의한 `WordDocumentReader` 및 `WordDocumentWriter` 디스패치:
 
-|형식|읽기|쓰기|백엔드|
-| --- | --- | --- | --- |
-| `.docx` |예|예|네이티브 OOXML/OPC 구현(pugixml XML 및 비공개 사용) 링크된 libzip|
-| `.doc` |예|예|고립된 LibreOffice 를 네이티브 DOCX 코덱으로 변환하거나 그로부터 변환하는 것|
-| `.odt` |예|예|네이티브 OpenDocument ZIP pugixml XML 및 비공개를 사용하여 구현 libzip|
-| `.fodt` |예|예|pugixml XML를 사용한 네이티브 플랫 OpenDocument XML 구현|
+- 형식: `.docx`; 읽기: 예; 쓰기: 예; 백엔드: 네이티브 OOXML/OPC 구현(pugixml XML 및 비공개 사용) 링크된 libzip
+- 형식: `.doc`; 읽기: 예; 쓰기: 예; 백엔드: 고립된 LibreOffice 를 네이티브 DOCX 코덱으로 변환하거나 그로부터 변환하는 것
+- 형식: `.odt`; 읽기: 예; 쓰기: 예; 백엔드: 네이티브 OpenDocument ZIP pugixml XML 및 비공개를 사용하여 구현 libzip
+- 형식: `.fodt`; 읽기: 예; 쓰기: 예; 백엔드: pugixml XML를 사용한 네이티브 플랫 OpenDocument XML 구현
 
 DOCX 는 ZIP 패키지로, 고정된 경로로 가정되는 대신 OPC 패키지 관계를 통해 주요 문서 부분이 발견됩니다. 레거시 DOC 는 Word 97-2003 바이너리 컴파운드 파일 형식입니다. 라이브러리는 해당 바이너리 사양을 재구현한다고 주장하지 않으며, `.doc` 를 위해 로컬에 설치된 `soffice` / `libreoffice` 실행 가능 파일을 요구합니다. `PATH` 에 있지 않을 때 `libreOfficeExecutable` 를 `WordReadOptions` 또는 `WordWriteOptions` 에 설정합니다.
 

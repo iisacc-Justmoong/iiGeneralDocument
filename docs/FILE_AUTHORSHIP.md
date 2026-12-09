@@ -31,14 +31,12 @@ auto result = ii::document::WordDocumentWriter{}.write(word, "revised.docx");
 
 ## 내장된 형식
 
-|형식|내부 표현|
-| --- | --- |
-| PDF |문서 정보 사전의 Unicode 하위의 `/iisacc:authorship` 문자열|
-| DOCX |`docProps/custom.xml`, `iisacc:authorship` 라는 사용자 정의 문자열 속성으로, 패키지 관계와 콘텐츠 타입을 포함합니다.|
-| ODT/FODT |문서 메타데이터의 `meta:user-defined` 문자열 속성|
-| DOC |기존 LibreOffice 브릿지는 변환을 통해 사용자 정의 속성을 유지합니다|
-| HTML/XML |`toFileBytes()` 는 기본64   UTF-8   JSON 주석을 추가하며;  `fromFileBytes()` 는 소스 파싱 전에 해당 엔벨로프를 검증하고 제거합니다|
-| `.tsdoc` |스키마 2 JSON 컨테이너(스키마 1 읽기 지원)는 헤더 메타데이터, 정확한 본문 HTML 및 완전한 유지 버전/스냅샷/차이점 저장소를 포함합니다|
+- 형식: PDF; 내부 표현: 문서 정보 사전의 Unicode 하위의 `/iisacc:authorship` 문자열
+- 형식: DOCX; 내부 표현: `docProps/custom.xml`, `iisacc:authorship` 라는 사용자 정의 문자열 속성으로, 패키지 관계와 콘텐츠 타입을 포함합니다.
+- 형식: ODT/FODT; 내부 표현: 문서 메타데이터의 `meta:user-defined` 문자열 속성
+- 형식: DOC; 내부 표현: 기존 LibreOffice 브릿지는 변환을 통해 사용자 정의 속성을 유지합니다
+- 형식: HTML/XML; 내부 표현: `toFileBytes()` 는 기본64   UTF-8   JSON 주석을 추가하며;  `fromFileBytes()` 는 소스 파싱 전에 해당 엔벨로프를 검증하고 제거합니다
+- 형식: `.tsdoc`; 내부 표현: 스키마 2 JSON 컨테이너(스키마 1 읽기 지원)는 헤더 메타데이터, 정확한 본문 HTML 및 완전한 유지 버전/스냅샷/차이점 저장소를 포함합니다
 
 [OpenDocument   1.3, 섹션 19.338](https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html) 은 `meta:value-type` 가 생략될 때 string 을 기본값으로 정의합니다. 리더는 LibreOffice 형식과 명시적인 string 타입을 허용합니다. 다른 작성된 값 타입, 중복 속성 및 잘못된 형식 장부는 읽기 오류를 발생시킵니다. PDF /Word 작성자는 정제된 장부를 사용하므로 예약된 원시 맵 값을 변경하면 작성된 출력에 임의의 인증 필드를 주입하지 않습니다
 

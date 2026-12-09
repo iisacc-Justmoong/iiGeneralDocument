@@ -8,16 +8,14 @@ C++23 libraries. The full target consumes the Qt-free `iiXmlMarkup` package; the
 
 ## Dependency and ownership boundaries
 
-| Responsibility | Implementation | Public boundary |
-| --- | --- | --- |
-| File access and atomic publication | `iiFileProvider::Native`, standard streams/filesystem with small POSIX/Win32 publication adapters | `std::filesystem::path`, byte strings/spans |
-| Author snapshots and ledger | `iiFileProvider::Native`, nlohmann/json and utf8proc | Standard strings, maps and value objects |
-| PDF interpretation/transformation | Private QPDF 12.3.2 with zlib 1.3.1 and libjpeg-turbo 3.2.0 | SDK document/page/element objects or `pdf::Document` |
-| DOCX/ODT packages | Private libzip 1.11.4 | `WordDocument` |
-| OOXML and OpenDocument XML | Private pugixml 1.16, standard Unicode/namespace validation | `WordDocument` |
-| HTML and typed XML source ranges | `iiXml::Markup` source-preserving C++23 tag parser and block range tracker | Stable SDK block/node IDs |
-| Thinking Space persistence | Private nlohmann/json 3.12.0; SHA-256 supplied by Native provider | Standard byte strings and SDK history objects |
-| Legacy `.doc` conversion | Optional installed LibreOffice, isolated native process/profile with a timeout | `WordDocumentReader`/`WordDocumentWriter` |
+- Responsibility: File access and atomic publication; Implementation: `iiFileProvider::Native`, standard streams/filesystem with small POSIX/Win32 publication adapters; Public boundary: `std::filesystem::path`, byte strings/spans
+- Responsibility: Author snapshots and ledger; Implementation: `iiFileProvider::Native`, nlohmann/json and utf8proc; Public boundary: Standard strings, maps and value objects
+- Responsibility: PDF interpretation/transformation; Implementation: Private QPDF 12.3.2 with zlib 1.3.1 and libjpeg-turbo 3.2.0; Public boundary: SDK document/page/element objects or `pdf::Document`
+- Responsibility: DOCX/ODT packages; Implementation: Private libzip 1.11.4; Public boundary: `WordDocument`
+- Responsibility: OOXML and OpenDocument XML; Implementation: Private pugixml 1.16, standard Unicode/namespace validation; Public boundary: `WordDocument`
+- Responsibility: HTML and typed XML source ranges; Implementation: `iiXml::Markup` source-preserving C++23 tag parser and block range tracker; Public boundary: Stable SDK block/node IDs
+- Responsibility: Thinking Space persistence; Implementation: Private nlohmann/json 3.12.0; SHA-256 supplied by Native provider; Public boundary: Standard byte strings and SDK history objects
+- Responsibility: Legacy `.doc` conversion; Implementation: Optional installed LibreOffice, isolated native process/profile with a timeout; Public boundary: `WordDocumentReader`/`WordDocumentWriter`
 
 The authored implementation uses C++23 without compiler language extensions.
 Upstream zlib, libjpeg-turbo, libzip and utf8proc retain their original C sources;

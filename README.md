@@ -99,7 +99,8 @@ target_link_libraries(application PRIVATE iiGeneralDocument::Pdf)
 
 Include `<iiGeneralDocument/Pdf/Objects.h>`. A PDF-only build uses
 `-DIIGENERALDOCUMENT_PDF_ONLY=ON` with a build directory such as
-`build/pdf-native`. This component has no provider dependency.
+`build/pdf-native`. This component depends on iiSDKCore Contracts and has no
+file-provider dependency.
 
 ## Backends and tests
 
@@ -125,7 +126,7 @@ See [API](docs/API.md), [architecture](docs/ARCHITECTURE.md),
 [Thinking Space](docs/THINKING_SPACE_DOCUMENT.md) and
 [Acrobat feature absorption](docs/ACROBAT_ABSORPTION.md).
 
-The enclosing SDK and this module are Apache-2.0. Full dependency
+This module is Apache-2.0. Full dependency
 licenses are shipped with the installation; see [notices](THIRD_PARTY_NOTICES.md).
 No Adobe proprietary source, extracted resources or runtime is included.
 
@@ -147,8 +148,7 @@ The copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this
 distribution is in [NOTICE](NOTICE). The Korean statement of the same policy
 is [docs/License.md](docs/License.md).
 
-iisacc products under Product are licensed under the GNU Affero General
-Public License (AGPL).
+Each product is governed by its own license documentation.
 
 Third-party and vendored code, libraries, fonts, tools, and model weights
 keep their original licenses.
@@ -161,3 +161,10 @@ keep their original licenses.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT) · 2026-12-10 01:02 KST · 라이선스 충돌 및 PDF 공통 기반 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:02:00+09:00 | 제품 라이선스 서술, PDF 의존성과 문서 쌍 정합성 정리.

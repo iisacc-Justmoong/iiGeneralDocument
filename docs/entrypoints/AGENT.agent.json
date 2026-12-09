@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "5b0c6d02a08aef39c4c4ff59d631d00554dc27d9d1025f094daf260903d5de0a",
-    "bytes": 2459,
-    "line_count": 29,
+    "sha256": "62ced01c259ad0841504cf5623328377b5f428218c0c623f99642d6db90fcea9",
+    "bytes": 2700,
+    "line_count": 36,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -83,11 +83,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000009",
       "kind": "paragraph",
       "start_line": 9,
       "end_line": 9,
-      "raw": "`Product` 아래의 iisacc 제품은 GNU Affero General Public License(AGPL)이다.\n"
+      "raw": "제품의 라이선스는 해당 제품의 라이선스 문서에 따른다.\n",
+      "id": "b000009"
     },
     {
       "id": "b000010",
@@ -214,6 +214,64 @@
       "start_line": 29,
       "end_line": 29,
       "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000022",
+      "kind": "blank",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 31,
+      "end_line": 31,
+      "raw": "---\n",
+      "id": "b000023"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "수정: Codex (GPT) · 2026-12-10 01:02 KST · 라이선스 충돌 및 PDF 공통 기반 정리\n",
+      "id": "b000024"
+    },
+    {
+      "id": "b000025",
+      "kind": "blank",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000026"
+    },
+    {
+      "id": "b000027",
+      "kind": "blank",
+      "start_line": 35,
+      "end_line": 35,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 36,
+      "end_line": 36,
+      "raw": "- 변경: Codex | 2026-12-10T01:02:00+09:00 | 제품 라이선스 서술, PDF 의존성과 문서 쌍 정합성 정리.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T01:02:00+09:00 | 제품 라이선스 서술, PDF 의존성과 문서 쌍 정합성 정리.",
+          "checked": null
+        }
+      ],
+      "id": "b000028"
     }
   ],
   "outline": [
@@ -240,6 +298,14 @@
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
       "start_line": 14
+    },
+    {
+      "block_id": "b000026",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 34
     }
   ],
   "indexes": {
@@ -252,9 +318,30 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000011",
+        "line": 11,
+        "text": "제3자와 벤더 코드는 원래 라이선스를 유지한다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000016",
         "line": 19,
         "text": "- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000016",
+        "line": 20,
+        "text": "- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000016",
+        "line": 22,
+        "text": "- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.",
         "basis": "lexical_match",
         "context": "list"
       }
@@ -285,7 +372,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

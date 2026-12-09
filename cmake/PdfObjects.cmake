@@ -48,7 +48,7 @@ target_include_directories(iiGeneralDocumentPdf
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated-pdf>
            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
-target_link_libraries(iiGeneralDocumentPdf PRIVATE
+target_link_libraries(iiGeneralDocumentPdf PUBLIC iiSDKCore::Contracts PRIVATE
     iiGeneralDocumentPdfQpdf iiGeneralDocumentPdfJpeg iiGeneralDocumentPdfZlib)
 if(APPLE)
     target_link_directories(iiGeneralDocumentPdf PRIVATE "${IIGENERALDOCUMENT_PDF_DEP_PREFIX}/lib")
@@ -127,6 +127,8 @@ if(BUILD_TESTING)
         add_test(NAME iiGeneralDocument.PdfObjects.InstallConsumer
             COMMAND ${CMAKE_COMMAND}
                 "-DIIGENERALDOCUMENT_CONFIG=$<CONFIG>"
+                "-DIIGENERALDOCUMENT_CORE_DIR=${iiSDKCore_DIR}"
+                "-DIIGENERALDOCUMENT_DATADIR=${CMAKE_INSTALL_DATADIR}"
                 -DIIGENERALDOCUMENT_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}
                 -DIIGENERALDOCUMENT_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}
                 -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/PdfInstallConsumerTest.cmake)

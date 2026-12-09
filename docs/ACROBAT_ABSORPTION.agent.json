@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/ACROBAT_ABSORPTION.md",
-    "sha256": "d01d63f98c00d6818cf721c2eedba182539ee8dc21daef1b0c877300bcd45635",
-    "bytes": 9012,
-    "line_count": 148,
+    "sha256": "a309653818816cccadf291b430a23a41921ab626bf5a016f0c8f0eebe65f6e3a",
+    "bytes": 9313,
+    "line_count": 146,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -70,149 +70,144 @@
     },
     {
       "id": "b000007",
-      "kind": "table",
       "start_line": 11,
-      "end_line": 19,
-      "raw": "| Operation | Existing document model | Qt-free PDF component |\n| --- | --- | --- |\n| Structure inspection | `Document`, `Page`, `Annotation`, `FormField`, `Document::attachments()` | `pdf::Document` and its readonly page/field/attachment snapshots |\n| Ordered page extraction, including repetitions | `DocumentEditor::extractPages()` returns a new `Document` | `pdf::Document::extractPages()` |\n| Merge selected pages from multiple documents | `DocumentEditor::mergePages()` and `DocumentPageSelection` | `pdf::Document::merge()` and `pdf::PageSelection` |\n| Relative batch rotation | `DocumentEditor::rotatePages()` | `pdf::Editor::rotatePages()` |\n| Info metadata updates/removals | `setMetadataBatch()`, `Document::removeMetadata()` | `pdf::Editor::setMetadata()` |\n| Unicode text notes | `addTextNote()`, `Annotation::contents()/author()/rect()` | `pdf::Editor::addTextNote()` |\n| Existing text-field values | `setTextField()`, `FormField::utf8Value()/maximumLength()` | `pdf::Editor::setTextField()` |\n",
-      "columns": [
-        "Operation",
-        "Existing document model",
-        "Qt-free PDF component"
-      ],
-      "rows": [
-        [
-          "Structure inspection",
-          "`Document`, `Page`, `Annotation`, `FormField`, `Document::attachments()`",
-          "`pdf::Document` and its readonly page/field/attachment snapshots"
-        ],
-        [
-          "Ordered page extraction, including repetitions",
-          "`DocumentEditor::extractPages()` returns a new `Document`",
-          "`pdf::Document::extractPages()`"
-        ],
-        [
-          "Merge selected pages from multiple documents",
-          "`DocumentEditor::mergePages()` and `DocumentPageSelection`",
-          "`pdf::Document::merge()` and `pdf::PageSelection`"
-        ],
-        [
-          "Relative batch rotation",
-          "`DocumentEditor::rotatePages()`",
-          "`pdf::Editor::rotatePages()`"
-        ],
-        [
-          "Info metadata updates/removals",
-          "`setMetadataBatch()`, `Document::removeMetadata()`",
-          "`pdf::Editor::setMetadata()`"
-        ],
-        [
-          "Unicode text notes",
-          "`addTextNote()`, `Annotation::contents()/author()/rect()`",
-          "`pdf::Editor::addTextNote()`"
-        ],
-        [
-          "Existing text-field values",
-          "`setTextField()`, `FormField::utf8Value()/maximumLength()`",
-          "`pdf::Editor::setTextField()`"
-        ]
+      "end_line": 17,
+      "raw": "- Operation: Structure inspection; Existing document model: `Document`, `Page`, `Annotation`, `FormField`, `Document::attachments()`; Qt-free PDF component: `pdf::Document` and its readonly page/field/attachment snapshots\n- Operation: Ordered page extraction, including repetitions; Existing document model: `DocumentEditor::extractPages()` returns a new `Document`; Qt-free PDF component: `pdf::Document::extractPages()`\n- Operation: Merge selected pages from multiple documents; Existing document model: `DocumentEditor::mergePages()` and `DocumentPageSelection`; Qt-free PDF component: `pdf::Document::merge()` and `pdf::PageSelection`\n- Operation: Relative batch rotation; Existing document model: `DocumentEditor::rotatePages()`; Qt-free PDF component: `pdf::Editor::rotatePages()`\n- Operation: Info metadata updates/removals; Existing document model: `setMetadataBatch()`, `Document::removeMetadata()`; Qt-free PDF component: `pdf::Editor::setMetadata()`\n- Operation: Unicode text notes; Existing document model: `addTextNote()`, `Annotation::contents()/author()/rect()`; Qt-free PDF component: `pdf::Editor::addTextNote()`\n- Operation: Existing text-field values; Existing document model: `setTextField()`, `FormField::utf8Value()/maximumLength()`; Qt-free PDF component: `pdf::Editor::setTextField()`\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Operation: Structure inspection; Existing document model: `Document`, `Page`, `Annotation`, `FormField`, `Document::attachments()`; Qt-free PDF component: `pdf::Document` and its readonly page/field/attachment snapshots",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Operation: Ordered page extraction, including repetitions; Existing document model: `DocumentEditor::extractPages()` returns a new `Document`; Qt-free PDF component: `pdf::Document::extractPages()`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Operation: Merge selected pages from multiple documents; Existing document model: `DocumentEditor::mergePages()` and `DocumentPageSelection`; Qt-free PDF component: `pdf::Document::merge()` and `pdf::PageSelection`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Operation: Relative batch rotation; Existing document model: `DocumentEditor::rotatePages()`; Qt-free PDF component: `pdf::Editor::rotatePages()`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Operation: Info metadata updates/removals; Existing document model: `setMetadataBatch()`, `Document::removeMetadata()`; Qt-free PDF component: `pdf::Editor::setMetadata()`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Operation: Unicode text notes; Existing document model: `addTextNote()`, `Annotation::contents()/author()/rect()`; Qt-free PDF component: `pdf::Editor::addTextNote()`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Operation: Existing text-field values; Existing document model: `setTextField()`, `FormField::utf8Value()/maximumLength()`; Qt-free PDF component: `pdf::Editor::setTextField()`",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 20,
-      "end_line": 20,
+      "start_line": 18,
+      "end_line": 18,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 21,
-      "end_line": 25,
+      "start_line": 19,
+      "end_line": 23,
       "raw": "All page indices are **zero based**, matching the existing SDK model. Extraction\nrequires a nonempty selection and retains order and repetitions. An empty\nselection inside a merge item selects that entire document. Rotation requires\nunique page indices and a multiple of 90 degrees; negative and large rotations\nare normalized into `[0, 360)`.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 26,
-      "end_line": 26,
+      "start_line": 24,
+      "end_line": 24,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 27,
-      "end_line": 34,
+      "start_line": 25,
+      "end_line": 32,
       "raw": "Page copies retain page content, resources, boxes, rotation, UserUnit and\nannotations. QPDF repairs copied AcroForm/widget ownership and makes conflicting\nfield names unique, including copies of the same page. New documents created\nby extraction/merge do not copy document-level Info, XMP, attachments, outlines,\npage labels or source authorship from every input. The aggregate adapter copies\nthe first/source document's authorship and active editing context, then records\none derived-document change. It never promotes file attribution into a current\nauthenticated identity. Source documents are not mutated.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 35,
-      "end_line": 35,
+      "start_line": 33,
+      "end_line": 33,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 36,
-      "end_line": 42,
+      "start_line": 34,
+      "end_line": 40,
       "raw": "An ordinary edit preserves the existing object graph, embedded attachments and\nXMP. `Page::cropBox()` provides the effective box with a MediaBox fallback;\n`Page::userUnit()` defaults to 1. `Annotation::author()` exposes `/T` text.\nAttachment summaries describe embedded files but do not extract or mutate their\npayloads. `PdfDocumentReader::readBytes()` and\n`PdfDocumentWriter::writeBytes()` provide a standard byte boundary; the existing\npath-based methods continue to use iiFileProvider for physical file CRUD.\n"
     },
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 43,
-      "end_line": 43,
+      "start_line": 41,
+      "end_line": 41,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "paragraph",
-      "start_line": 44,
-      "end_line": 47,
+      "start_line": 42,
+      "end_line": 45,
       "raw": "Metadata batches accept Title, Author, Subject, Keywords, Creator and Producer,\nwith unique keys. A null optional removes a key. UTF-8 text rejects malformed\nUnicode, embedded NUL and values larger than 1 MiB. New notes require nonempty\ncontents and finite, positive geometry in unrotated PDF coordinates.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 48,
-      "end_line": 48,
+      "start_line": 46,
+      "end_line": 46,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "paragraph",
-      "start_line": 49,
-      "end_line": 56,
+      "start_line": 47,
+      "end_line": 54,
       "raw": "Text-field editing requires one existing `/Tx` field. Missing/ambiguous names,\nread-only fields, rich text, MaxLen-constrained fields and other field types are\nrejected. This change does not create field/widget hierarchies. Unicode values\nclear stale widget appearances and set NeedAppearances. The logical value is\nverified after serialization; automatic Unicode font embedding and visual\nappearance generation are not implemented. The existing aggregate writer\nretains its ASCII appearance-generation path. Unchanged constrained fields can\nbe preserved; direct aggregate changes still undergo writer validation.\n"
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 57,
-      "end_line": 57,
+      "start_line": 55,
+      "end_line": 55,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 58,
-      "end_line": 68,
+      "start_line": 56,
+      "end_line": 66,
       "raw": "The native editor commits new bytes and snapshots only after serialization,\nreopening and operation-specific postconditions succeed. New annotations keep\npage references and widget appearance references through aggregate serialization;\nindirect-reference values are parsed inside a single-object container. Page\nassembly initializes the destination field cache before introducing copied\nwidgets, then repairs/registers them. Assembly/edit warnings reject the result\nrather than publishing an apparently repaired object silently. Rejected edits leave\nthe object unchanged. Its snapshots are readonly and references expire after a\nsuccessful edit. The object owns a copy of its input bytes. Aggregate batch\nedits validate the entire request before updating values/authorship. No-op\naggregate edits do not create a revision.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 69,
-      "end_line": 69,
+      "start_line": 67,
+      "end_line": 67,
       "raw": "\n"
     },
     {
       "id": "b000021",
       "kind": "heading",
-      "start_line": 70,
-      "end_line": 70,
+      "start_line": 68,
+      "end_line": 68,
       "raw": "## Dependency boundary and consumption\n",
       "level": 2,
       "title": "Dependency boundary and consumption"
@@ -220,29 +215,29 @@
     {
       "id": "b000022",
       "kind": "blank",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 69,
+      "end_line": 69,
       "raw": "\n"
     },
     {
       "id": "b000023",
       "kind": "paragraph",
-      "start_line": 72,
-      "end_line": 78,
+      "start_line": 70,
+      "end_line": 76,
       "raw": "Authored implementation and public interfaces use C++23. The `Pdf` CMake\ncomponent exposes only standard types and embeds pinned static OSS archives:\nQPDF 12.3.2, zlib 1.3.1 and libjpeg-turbo 3.2.0. Archive and preserved license SHA-256 values and full\nlicenses are in `third_party/`. Builds of this component need no network, Qt,\niiFileProvider, iiXml, iiHtmlBlock, Adobe runtime or commercial SDK. QPDF C++\ntranslation units use C++23; upstream C compression/JPEG/crypto files are built\nunchanged as their original open-source libraries.\n"
     },
     {
       "id": "b000024",
       "kind": "blank",
-      "start_line": 79,
-      "end_line": 79,
+      "start_line": 77,
+      "end_line": 77,
       "raw": "\n"
     },
     {
       "id": "b000025",
       "kind": "fenced_code",
-      "start_line": 80,
-      "end_line": 83,
+      "start_line": 78,
+      "end_line": 81,
       "raw": "```cmake\nfind_package(iiGeneralDocument 0.4 CONFIG REQUIRED COMPONENTS Pdf)\ntarget_link_libraries(application PRIVATE iiGeneralDocument::Pdf)\n```\n",
       "language": "cmake",
       "code": "find_package(iiGeneralDocument 0.4 CONFIG REQUIRED COMPONENTS Pdf)\ntarget_link_libraries(application PRIVATE iiGeneralDocument::Pdf)\n",
@@ -251,15 +246,15 @@
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 84,
-      "end_line": 84,
+      "start_line": 82,
+      "end_line": 82,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "fenced_code",
-      "start_line": 85,
-      "end_line": 95,
+      "start_line": 83,
+      "end_line": 93,
       "raw": "```cpp\n#include <iiGeneralDocument/Pdf/Objects.h>\nnamespace pdf = ii::document::pdf;\n\nauto loaded = pdf::Document::fromBytes(inputBytes);\nif (!loaded) return 1;\npdf::Editor editor(*loaded);\nconst std::size_t pages[]{0};\nif (!editor.rotatePages(pages, 90)) return 1;\nauto outputBytes = loaded->toBytes();\n```\n",
       "language": "cpp",
       "code": "#include <iiGeneralDocument/Pdf/Objects.h>\nnamespace pdf = ii::document::pdf;\n\nauto loaded = pdf::Document::fromBytes(inputBytes);\nif (!loaded) return 1;\npdf::Editor editor(*loaded);\nconst std::size_t pages[]{0};\nif (!editor.rotatePages(pages, 90)) return 1;\nauto outputBytes = loaded->toBytes();\n",
@@ -268,43 +263,43 @@
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 96,
-      "end_line": 96,
+      "start_line": 94,
+      "end_line": 94,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "paragraph",
-      "start_line": 97,
-      "end_line": 101,
+      "start_line": 95,
+      "end_line": 99,
       "raw": "Configure the isolated component with\n`cmake -S . -B build/pdf-native -DIIGENERALDOCUMENT_PDF_ONLY=ON`.\n`IIGENERALDOCUMENT_PDF_SANITIZERS=ON` instruments it and its private dependencies\nfor AddressSanitizer/UndefinedBehaviorSanitizer. Build and run CTest from the\nsame directory. All generated files stay below `build/`.\n"
     },
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 102,
-      "end_line": 102,
+      "start_line": 100,
+      "end_line": 100,
       "raw": "\n"
     },
     {
       "id": "b000031",
       "kind": "paragraph",
-      "start_line": 103,
-      "end_line": 107,
+      "start_line": 101,
+      "end_line": 105,
       "raw": "The original 0.3 absorption introduced the independent PDF component. Version\n0.4 also migrates the entire `iiGeneralDocument::iiGeneralDocument` target to\nstandard C++23 author/file interfaces and open-source Word/XML/HTML codecs.\nBoth targets are Qt-free. The full ABI is now 0.4; full-target clients rebuild\nagainst the new standard headers. See [the completed migration](QT_REMOVAL.md).\n"
     },
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 108,
-      "end_line": 108,
+      "start_line": 106,
+      "end_line": 106,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "heading",
-      "start_line": 109,
-      "end_line": 109,
+      "start_line": 107,
+      "end_line": 107,
       "raw": "## Verification and limits\n",
       "level": 2,
       "title": "Verification and limits"
@@ -312,73 +307,80 @@
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 110,
-      "end_line": 110,
+      "start_line": 108,
+      "end_line": 108,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "paragraph",
-      "start_line": 111,
-      "end_line": 122,
+      "start_line": 109,
+      "end_line": 120,
       "raw": "Tests use an independent xref-table PDF fixture with inherited geometry, two\npages, text content, AcroForm/widgets, an attachment and XMP. They exercise both\nobject APIs, saved/reopened results, repeated pages, name collisions, retained\ncontent and catalog data, Unicode metadata/notes/fields, stale appearances,\natomic rejection, input ownership, signatures, encrypted files and XFA.\nInstalled consumers verify that the `Pdf` component works with Qt discovery\ndisabled and without private backend headers on its public interface.\nBoth package targets export their headers as ordinary include directories so a\nstale global CPATH cannot take priority over the selected SDK headers. The\ninstalled tests inject incompatible legacy headers to verify this ordering.\nOn macOS, runtime and symbol audits also reject Qt/Adobe/provider dynamic links\nand public QPDF, zlib or JPEG backend symbols.\n"
     },
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 123,
-      "end_line": 123,
+      "start_line": 121,
+      "end_line": 121,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "paragraph",
-      "start_line": 124,
-      "end_line": 130,
+      "start_line": 122,
+      "end_line": 128,
       "raw": "Signature detection includes ByteRange, nonempty signature values and DocMDP;\nit does not validate cryptographic trust. Native manipulation refuses signed,\nencrypted and XFA inputs. The legacy reader retains password/recovery options;\nthe legacy writer's existing explicit encryption/signature overrides remain,\nwhile these new aggregate manipulation methods have no such override. Arbitrary\npage-vector surgery is still rejected by that writer; use the extraction/merge\nobjects to obtain a new assembled source graph.\n"
     },
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 131,
-      "end_line": 131,
+      "start_line": 129,
+      "end_line": 129,
       "raw": "\n"
     },
     {
-      "id": "b000039",
       "kind": "paragraph",
-      "start_line": 132,
-      "end_line": 138,
-      "raw": "The engineering contracts are recorded in the adjacent Acrobat project's\n`src/PdfOperations.cpp`, `tests/pdf_operations.cpp`,\n`evidence/pdf-verification.json` and `evidence/pdf-independent-verification.json`.\nThis module's adaptation is Apache-2.0. The iisacc-authored counterpart\nnotice is retained unchanged, still under the MIT terms, at\n`third_party/licenses/acrobat-counterpart/`. Adobe resources, binaries,\ndecompiler output and proprietary source were not copied into this SDK.\n"
+      "start_line": 130,
+      "end_line": 136,
+      "raw": "The engineering contracts are recorded in the adjacent Acrobat project's\n`src/PdfOperations.cpp`, `tests/pdf_operations.cpp`,\n`evidence/pdf-verification.json` and `evidence/pdf-independent-verification.json`.\nThis module's adaptation is Apache-2.0. The iisacc-authored counterpart\nnotice is retained unchanged, still under the MIT terms, at\n`third_party/licenses/acrobat-counterpart/`. Adobe resources, binaries,\ndecompiler output and proprietary source were not copied into this SDK.\n",
+      "id": "b000039"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 139,
-      "end_line": 140,
-      "raw": "\n\n"
+      "start_line": 137,
+      "end_line": 137,
+      "raw": "\n"
     },
     {
       "id": "b000041",
+      "kind": "blank",
+      "start_line": 138,
+      "end_line": 138,
+      "raw": "\n"
+    },
+    {
+      "id": "b000042",
       "kind": "heading",
-      "start_line": 141,
-      "end_line": 141,
+      "start_line": 139,
+      "end_line": 139,
       "raw": "## Native dependency migration (0.4)\n",
       "level": 2,
       "title": "Native dependency migration (0.4)"
     },
     {
-      "id": "b000042",
+      "id": "b000043",
       "kind": "blank",
-      "start_line": 142,
-      "end_line": 142,
+      "start_line": 140,
+      "end_line": 140,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000044",
       "kind": "paragraph",
-      "start_line": 143,
-      "end_line": 148,
+      "start_line": 141,
+      "end_line": 146,
       "raw": "The complete module now uses C++23 standard types and open-source backends.\nThe full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml\nand persistence uses nlohmann/json. The markup algorithms retain the first-party\nrange/typed-attribute semantics described above. See [migration details](QT_REMOVAL.md)\nfor byte-string API changes, ABI compatibility, prior-file verification and the\nThinking Space schema-2 byte-diff encoding.\n"
     }
   ],
@@ -405,7 +407,7 @@
       "level": 2,
       "title": "Dependency boundary and consumption",
       "anchor": "dependency-boundary-and-consumption",
-      "start_line": 70
+      "start_line": 68
     },
     {
       "block_id": "b000033",
@@ -413,50 +415,71 @@
       "level": 2,
       "title": "Verification and limits",
       "anchor": "verification-and-limits",
-      "start_line": 109
+      "start_line": 107
     },
     {
-      "block_id": "b000041",
+      "block_id": "b000042",
       "parent_id": "b000001",
       "level": 2,
       "title": "Native dependency migration (0.4)",
       "anchor": "native-dependency-migration-04",
-      "start_line": 141
+      "start_line": 139
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
         "block_id": "b000011",
-        "line": 30,
+        "line": 28,
         "text": "by extraction/merge do not copy document-level Info, XMP, attachments, outlines,",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000011",
-        "line": 33,
+        "line": 31,
         "text": "one derived-document change. It never promotes file attribution into a current",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000013",
-        "line": 39,
+        "line": 37,
         "text": "Attachment summaries describe embedded files but do not extract or mutate their",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
+        "block_id": "b000017",
+        "line": 48,
+        "text": "read-only fields, rich text, MaxLen-constrained fields and other field types are",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000019",
-        "line": 68,
+        "line": 56,
+        "text": "The native editor commits new bytes and snapshots only after serialization,",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 66,
         "text": "aggregate edits do not create a revision.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000043",
-        "line": 144,
+        "block_id": "b000023",
+        "line": 71,
+        "text": "component exposes only standard types and embeds pinned static OSS archives:",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000044",
+        "line": 142,
         "text": "The full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -469,66 +492,20 @@
         "label": "the completed migration",
         "target": "QT_REMOVAL.md",
         "kind": "relative",
-        "line": 107
+        "line": 105
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "migration details",
         "target": "QT_REMOVAL.md",
         "kind": "relative",
-        "line": 146
+        "line": 144
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000007",
-        "columns": [
-          "Operation",
-          "Existing document model",
-          "Qt-free PDF component"
-        ],
-        "rows": [
-          [
-            "Structure inspection",
-            "`Document`, `Page`, `Annotation`, `FormField`, `Document::attachments()`",
-            "`pdf::Document` and its readonly page/field/attachment snapshots"
-          ],
-          [
-            "Ordered page extraction, including repetitions",
-            "`DocumentEditor::extractPages()` returns a new `Document`",
-            "`pdf::Document::extractPages()`"
-          ],
-          [
-            "Merge selected pages from multiple documents",
-            "`DocumentEditor::mergePages()` and `DocumentPageSelection`",
-            "`pdf::Document::merge()` and `pdf::PageSelection`"
-          ],
-          [
-            "Relative batch rotation",
-            "`DocumentEditor::rotatePages()`",
-            "`pdf::Editor::rotatePages()`"
-          ],
-          [
-            "Info metadata updates/removals",
-            "`setMetadataBatch()`, `Document::removeMetadata()`",
-            "`pdf::Editor::setMetadata()`"
-          ],
-          [
-            "Unicode text notes",
-            "`addTextNote()`, `Annotation::contents()/author()/rect()`",
-            "`pdf::Editor::addTextNote()`"
-          ],
-          [
-            "Existing text-field values",
-            "`setTextField()`, `FormField::utf8Value()/maximumLength()`",
-            "`pdf::Editor::setTextField()`"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

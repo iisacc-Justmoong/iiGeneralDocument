@@ -2,25 +2,26 @@
 
 # PDF 지원 계약
 
+독립 PDF 패키지는 공통 `iiSDKCore::Contracts`에 의존하며 파일 제공자와
+iiXml에는 의존하지 않는다. 설치 소비자는 iiSDKCore를 명시적으로 찾을 수 있어야 한다.
+
 <a id="first-class-editable-objects"></a>
 
 ## 최고 수준의 편집 가능한 객체
 
-|PDF 문제|읽기||쓰기|
-| --- | --- | --- | --- |
-|페이지 미디어·자르기 경계, 회전 및 UserUnit|예|예|예|
-|텍스트 개체 및 문자열 피연산자|예|예|예|
-|벡터 경로 및 페인트 연산자|예|예|예|
-|이미지 XObject 및 인코딩된 바이트|예|예|예|
-|재귀 양식 XObjects|예|예, 공유 리소스 의미 체계|예|
-|인라인 이미지|예|명령어 수준|예|
-|음영|예|명령어 수준|예|
-|표시된 내용|예|명령어 수준|예|
-|그래픽 상태 및 색상 연산자|예|명령어 수준|예|
-|알 수 없는/미래 연산자|보존됨|명령어 수준|예|
-|주석|예|예|예|
-|기존 터미널 AcroForm 필드|예|예|예|
-|문서 정보 사전|공통 키|예|예|
+- PDF 문제: 페이지 미디어·자르기 경계, 회전 및 UserUnit; 읽기: 예; : 예; 쓰기: 예
+- PDF 문제: 텍스트 개체 및 문자열 피연산자; 읽기: 예; : 예; 쓰기: 예
+- PDF 문제: 벡터 경로 및 페인트 연산자; 읽기: 예; : 예; 쓰기: 예
+- PDF 문제: 이미지 XObject 및 인코딩된 바이트; 읽기: 예; : 예; 쓰기: 예
+- PDF 문제: 재귀 양식 XObjects; 읽기: 예; : 예, 공유 리소스 의미 체계; 쓰기: 예
+- PDF 문제: 인라인 이미지; 읽기: 예; : 명령어 수준; 쓰기: 예
+- PDF 문제: 음영; 읽기: 예; : 명령어 수준; 쓰기: 예
+- PDF 문제: 표시된 내용; 읽기: 예; : 명령어 수준; 쓰기: 예
+- PDF 문제: 그래픽 상태 및 색상 연산자; 읽기: 예; : 명령어 수준; 쓰기: 예
+- PDF 문제: 알 수 없는/미래 연산자; 읽기: 보존됨; : 명령어 수준; 쓰기: 예
+- PDF 문제: 주석; 읽기: 예; : 예; 쓰기: 예
+- PDF 문제: 기존 터미널 AcroForm 필드; 읽기: 예; : 예; 쓰기: 예
+- PDF 문제: 문서 정보 사전; 읽기: 공통 키; : 예; 쓰기: 예
 
 <a id="preserved-but-not-first-class-in-01"></a>
 
@@ -58,3 +59,10 @@ attachment payload mutation remains outside this contract. New manipulation
 methods refuse signed, encrypted and XFA inputs and validate full batches before
 committing changes. Text values are logical Unicode values; Unicode widget
 appearance rendering/font embedding is not claimed.
+
+---
+수정: Codex (GPT) · 2026-12-10 01:02 KST · 라이선스 충돌 및 PDF 공통 기반 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T01:02:00+09:00 | 제품 라이선스 서술, PDF 의존성과 문서 쌍 정합성 정리.
