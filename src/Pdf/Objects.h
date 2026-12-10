@@ -27,6 +27,39 @@ struct Annotation {
     std::optional<Box> rectangle;
     std::string author;
 };
+// A detached text annotation retains the source page and PDF-space rectangle.
+// The importing application owns conversion to its document coordinates.
+struct TextNote {
+    std::size_t pageIndex{};
+    Box rectangle;
+    std::string text, author;
+    std::optional<std::uint32_t> iconArgb;
+};
+struct NoteSourcePage {
+    Box cropBox;
+    int clockwiseRotation{};
+    double userUnit{1.0};
+};
+struct TextNotes {
+    bool isFdf{};
+    // FDF annotations identify pages but do not contain page geometry.
+    std::vector<NoteSourcePage> pages;
+    std::vector<TextNote> notes;
+};
+struct TextNoteLimits {
+    std::size_t maximumInputBytes = 64U * 1024U * 1024U;
+    std::size_t maximumObjects = 1048576;
+    std::size_t maximumPages = 65536;
+    std::size_t maximumNotes = 65536;
+    std::size_t maximumTextBytes = 64U * 1024U * 1024U;
+};
+// Parse PDF or ordinary FDF text annotations without opening
+// files or following FDF links. Returned strings and geometry are independent
+// of the borrowed input; malformed, encrypted and over-budget data fail as a
+// whole. FDF streams with indirect lengths and incremental revisions are
+// rejected. The caller owns synchronization and placement in its document.
+[[nodiscard]] IIGENERALDOCUMENT_PDF_EXPORT Result<TextNotes>
+readTextNotes(std::span<const std::byte> bytes,TextNoteLimits limits = {});
 struct Page {
     std::size_t index{}; // Zero based, like the existing SDK page/editor APIs.
     Box mediaBox;

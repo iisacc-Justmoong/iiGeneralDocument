@@ -135,6 +135,8 @@ editor.remove(border);
 
 주석은 페이지 페인트 지침 외부에 표시됩니다. 표준 하위 유형, 직사각형, 내용, 플래그 및 전체 PDF 사전을 독립적으로 편집할 수 있습니다. 쓰기는 페이지 주석 배열을 다시 작성하여 사전에 포함된 간접 필드/위젯 관계를 유지합니다.
 
+PDF 전용 `ii::document::pdf::readTextNotes`는 호출자가 제공한 PDF 또는 FDF 바이트에서 `/Text` 주석과 페이지 기하를 소유된 결과로 읽는다. `TextNoteLimits`로 입력 바이트, 객체, 페이지, 메모 수와 전체 UTF-8 바이트를 제한한다. 결과의 페이지 인덱스와 사각형은 원본 PDF 좌표이며 앱이 문서 좌표 변환을 담당한다. 암호화된 입력과 증분 FDF, 간접 스트림 길이의 FDF는 거부하고 FDF 외부 파일 참조는 열지 않는다. C ABI의 `iig_pdf_text_notes_*`와 Python `iigeneraldocument_pdf.read_text_notes(data, library=..., limits=...)`도 같은 분리 결과를 제공하며 Python 호출자는 사용할 SDK 라이브러리 경로를 명시한다. 상세 범위는 [PDF 연산 계약](ACROBAT_ABSORPTION.md)을 따른다.
+
 기존 터미널 AcroForm 필드는 이름, 유형, 값, 플래그, 선택지 및 출처 동일성을 노출합니다. 값이 QPDF 를 지원할 때 텍스트와 선택지 출력이 재생성됩니다. ASCII 가 아닌 값은 정통 필드 값을 업데이트하고 경고가 생성되며, QPDF 는 그 출력을 신뢰할 수 있게 합성할 수 없습니다. 새로운 AcroForm /위젯 계층 구조를 만드는 것은 버전 0.1밖입니다.
 
 텍스트 및 선택 값에는 `FormField::setUtf8Value()`를 사용하십시오. 작성자는 이를 PDF Unicode 문자열로 인코딩합니다. `setValue()`는 버튼 이름 및 기타 하위 수준 PDF 값에 계속 사용할 수 있습니다.

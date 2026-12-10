@@ -1,0 +1,7 @@
+{
+  global:
+    _ZN2ii8document3pdf*;
+    _ZNK2ii8document3pdf*;
+    iig_pdf_*;
+  local: *;
+};

@@ -4,6 +4,7 @@
 #include "Pdf/Objects.h"
 #include "Pdf/Private/TextValidation.h"
 #include <qpdf/Buffer.hh>
+#include <qpdf/BufferInputSource.hh>
 #include <qpdf/Constants.h>
 #include <qpdf/QPDF.hh>
 #include <qpdf/QPDFAcroFormDocumentHelper.hh>
@@ -15,11 +16,16 @@
 #include <qpdf/QPDFFormFieldObjectHelper.hh>
 #include <qpdf/QPDFPageDocumentHelper.hh>
 #include <qpdf/QPDFPageObjectHelper.hh>
+#include <qpdf/QPDFTokenizer.hh>
 #include <qpdf/QPDFWriter.hh>
 #include <algorithm>
+#include <charconv>
 #include <cmath>
+#include <cstdio>
+#include <iomanip>
 #include <limits>
 #include <set>
+#include <sstream>
 #include <stdexcept>
 #include <type_traits>
 #include <utility>
@@ -235,7 +241,207 @@ Document parsed(Bytes bytes) {
     if(!result)throw Failure{result.error()};
     return std::move(*result);
 }
+
+// FDF uses PDF object syntax but need not contain an xref table or page tree.
+// Scan its bounded object stream with QPDF's tokenizer, then append a private
+// PDF catalog and cross-reference table in memory. Original object offsets stay
+// unchanged and no referenced file or script is opened. Indirect stream
+// lengths and incremental revisions are rejected rather than guessed.
+std::string wrapFdf(std::span<const std::byte> bytes,const TextNoteLimits &limits)
+{
+    std::string source(reinterpret_cast<const char*>(bytes.data()),bytes.size());
+    if (!source.starts_with("%FDF-")) fail(ErrorCode::invalidInput,"FDF header is missing.");
+    auto input=std::make_shared<BufferInputSource>("iiGeneralDocument.FDF",source);
+    QPDFTokenizer tokenizer;tokenizer.allowEOF();
+    const auto next=[&] {return tokenizer.readToken(input,"FDF structure",false,1024U*1024U);};
+    const auto integer=[&](const QPDFTokenizer::Token &token) {
+        std::uint64_t value{};const auto &raw=token.getValue();
+        const auto converted=std::from_chars(raw.data(),raw.data()+raw.size(),value);
+        if (!token.isInteger() || converted.ec!=std::errc{} || converted.ptr!=raw.data()+raw.size())
+            fail(ErrorCode::malformedPdf,"Invalid FDF object integer.");
+        return value;
+    };
+    QPDF context;context.emptyPDF();
+    struct Position {std::uint64_t offset{},generation{};};
+    std::map<std::uint64_t,Position> offsets;
+    Object trailer;
+    for (;;) {
+        auto first=next();
+        if (first.isWord("xref")) {
+            std::uint64_t total=0;
+            for (;;) {
+                first=next();if (first.isWord("trailer")) break;
+                const auto start=integer(first),count=integer(next());
+                if (count>limits.maximumObjects || total>limits.maximumObjects-count ||
+                    start>limits.maximumObjects || count>limits.maximumObjects-start)
+                    fail(ErrorCode::invalidInput,"FDF cross-reference exceeds the configured limit.");
+                total+=count;
+                for (std::uint64_t i=0;i<count;++i) {
+                    (void)integer(next());(void)integer(next());const auto state=next();
+                    if (!state.isWord("n") && !state.isWord("f"))
+                        fail(ErrorCode::malformedPdf,"Invalid FDF cross-reference entry.");
+                }
+            }
+        }
+        if (first.isWord("trailer")) {
+            bool empty=false;trailer=Object::parse(input,"FDF trailer",tokenizer,empty,nullptr,&context);
+            if (empty || !trailer.isDictionary()) fail(ErrorCode::malformedPdf,"FDF trailer is invalid.");
+            break;
+        }
+        if (first.getType()==QPDFTokenizer::tt_eof) fail(ErrorCode::malformedPdf,"FDF trailer is missing.");
+        const auto offset=input->getLastOffset();
+        const auto id=integer(first),generation=integer(next());
+        if (!next().isWord("obj") || id==0 || id>limits.maximumObjects || generation>65535 ||
+            offset<0 || offsets.size()>=limits.maximumObjects || !offsets.emplace(id,Position{std::uint64_t(offset),generation}).second)
+            fail(ErrorCode::malformedPdf,"FDF object identity or offset is invalid.");
+        bool empty=false;auto object=Object::parse(input,"FDF object",tokenizer,empty,nullptr,&context);
+        if (empty) fail(ErrorCode::malformedPdf,"FDF object is empty.");
+        auto end=next();
+        if (end.isWord("stream")) {
+            auto length=object.getKey("/Length");long long amount{};
+            if (!object.isDictionary() || length.isIndirect() || !length.getValueAsInt(amount) || amount<0)
+                fail(ErrorCode::unsupportedFeature,"FDF streams require a direct length.");
+            auto begin=static_cast<std::size_t>(input->tell());
+            if (begin>=source.size()) fail(ErrorCode::malformedPdf,"FDF stream is truncated.");
+            if (source[begin]=='\r') {++begin;if (begin<source.size() && source[begin]=='\n') ++begin;}
+            else if (source[begin]=='\n') ++begin;
+            else fail(ErrorCode::malformedPdf,"FDF stream has no line break.");
+            if (static_cast<unsigned long long>(amount)>source.size()-begin)
+                fail(ErrorCode::malformedPdf,"FDF stream exceeds the input.");
+            input->seek(static_cast<qpdf_offset_t>(begin+static_cast<std::size_t>(amount)),SEEK_SET);
+            if (!next().isWord("endstream")) fail(ErrorCode::malformedPdf,"FDF stream terminator is missing.");
+            end=next();
+        }
+        if (!end.isWord("endobj")) fail(ErrorCode::malformedPdf,"FDF object terminator is missing.");
+    }
+    if (trailer.hasKey("/Encrypt") || trailer.hasKey("/Prev"))
+        fail(ErrorCode::unsupportedFeature,"Encrypted or incremental FDF input is unsupported.");
+    const auto root=trailer.getKey("/Root");
+    if (!root.isIndirect()) fail(ErrorCode::unsupportedFeature,"FDF root must be an indirect object.");
+    const auto original=root.getObjGen();
+    const auto found=offsets.find(static_cast<std::uint64_t>(original.getObj()));
+    if (original.getObj()<=0 || found==offsets.end() || found->second.generation!=static_cast<std::uint64_t>(original.getGen()))
+        fail(ErrorCode::malformedPdf,"FDF root reference is invalid.");
+    auto tail=next();
+    if (tail.isWord("startxref")) {(void)integer(next());tail=next();}
+    if (tail.getType()!=QPDFTokenizer::tt_eof)
+        fail(ErrorCode::unsupportedFeature,"Incremental FDF input is unsupported.");
+    const auto size=offsets.rbegin()->first+1;
+    if (size>static_cast<unsigned long long>(std::numeric_limits<int>::max()-2))
+        fail(ErrorCode::invalidInput,"FDF object identity is excessive.");
+    source[1]='P';
+    const auto catalogOffset=source.size()+1;
+    std::ostringstream objects;objects.imbue(std::locale::classic());
+    objects<<'\n'<<size<<" 0 obj\n<< /Type /Catalog /Pages "<<(size+1)<<" 0 R /FDFOriginal "
+           <<original.getObj()<<' '<<original.getGen()<<" R >>\nendobj\n";
+    const auto pageOffset=catalogOffset+objects.str().size()-1;
+    objects<<(size+1)<<" 0 obj\n<< /Type /Pages /Kids [] /Count 0 >>\nendobj\n";
+    const auto xrefOffset=source.size()+objects.str().size();
+    objects<<"xref\n0 1\n0000000000 65535 f \n";
+    for (const auto &[id,where]:offsets)
+        objects<<id<<" 1\n"<<std::setw(10)<<std::setfill('0')<<where.offset<<' '
+               <<std::setw(5)<<where.generation<<" n \n";
+    objects<<size<<" 2\n"<<std::setw(10)<<std::setfill('0')<<catalogOffset<<" 00000 n \n"
+           <<std::setw(10)<<pageOffset<<" 00000 n \ntrailer\n<< /Size "<<(size+2)<<" /Root "
+           <<size<<" 0 R >>\nstartxref\n"<<xrefOffset<<"\n%%EOF\n";
+    if (!objects || catalogOffset>9999999999ULL || pageOffset>9999999999ULL)
+        fail(ErrorCode::invalidInput,"FDF wrapper exceeds its offset range.");
+    source+=objects.str();return source;
+}
+
+std::optional<std::uint32_t> noteColor(Object value)
+{
+    if (value.isNull()) return std::nullopt;
+    if (!value.isArray() || (value.getArrayNItems()!=1 && value.getArrayNItems()!=3))
+        fail(ErrorCode::unsupportedFeature,"A note icon color must be grayscale or RGB.");
+    double components[3]{};const auto count=value.getArrayNItems();
+    for (int i=0;i<count;++i)
+        if (!value.getArrayItem(i).getValueAsNumber(components[i]) || !std::isfinite(components[i]) ||
+            components[i]<0 || components[i]>1)
+            fail(ErrorCode::malformedPdf,"A note icon color is invalid.");
+    if (count==1) components[1]=components[2]=components[0];
+    const auto channel=[&](int i) {return static_cast<std::uint32_t>(std::lround(components[i]*255));};
+    return 0xff000000U|(channel(0)<<16)|(channel(1)<<8)|channel(2);
+}
+
+void appendTextNote(TextNotes &result,Object value,std::size_t page,const TextNoteLimits &limits,std::size_t &totalText)
+{
+    if (!value.isDictionary()) fail(ErrorCode::malformedPdf,"An annotation must be a dictionary.");
+    if (!value.getKey("/Subtype").isNameAndEquals("/Text")) return;
+    if (result.notes.size()>=limits.maximumNotes) fail(ErrorCode::invalidInput,"Note count exceeds the configured limit.");
+    const auto bounds=rectangle(value.getKey("/Rect"));
+    if (!bounds) fail(ErrorCode::malformedPdf,"A text note must have a finite positive rectangle.");
+    const auto stringValue=[&](const char *key) {
+        auto item=value.getKey(key);
+        if (item.isNull()) return std::string{};
+        if (!item.isString()) fail(ErrorCode::malformedPdf,"A note text field must be a PDF string.");
+        auto result=item.getUTF8Value();validateUtf8(result);
+        if (result.size()>limits.maximumTextBytes || totalText>limits.maximumTextBytes-result.size())
+            fail(ErrorCode::invalidInput,"Note text exceeds the configured limit.");
+        totalText+=result.size();return result;
+    };
+    auto body=stringValue("/Contents"),author=stringValue("/T");
+    result.notes.push_back({page,*bounds,std::move(body),std::move(author),noteColor(value.getKey("/C"))});
+}
 } // namespace
+
+Result<TextNotes> readTextNotes(std::span<const std::byte> bytes,TextNoteLimits limits)
+{
+    return guarded<TextNotes>([&] {
+        if (bytes.empty() || bytes.size()>limits.maximumInputBytes)
+            fail(ErrorCode::invalidInput,"Note source exceeds the configured input limit.");
+        const bool fdf=bytes.size()>=5 && std::equal(bytes.begin(),bytes.begin()+5,
+            reinterpret_cast<const std::byte*>("%FDF-"));
+        std::string wrapped;
+        QPDF q;
+        if (fdf) {
+            wrapped=wrapFdf(bytes,limits);
+            load(q,{reinterpret_cast<const std::byte*>(wrapped.data()),wrapped.size()});
+        } else load(q,bytes);
+        const auto objectCount=q.getXRefTable().size();
+        if (objectCount>limits.maximumObjects && objectCount-limits.maximumObjects>(fdf ? 2U : 0U))
+            fail(ErrorCode::invalidInput,"Note source object count exceeds the configured limit.");
+        TextNotes result;result.isFdf=fdf;std::size_t totalText=0;
+        if (fdf) {
+            auto root=q.getRoot().getKey("/FDFOriginal");
+            if (!root.isDictionary()) fail(ErrorCode::malformedPdf,"FDF root is not a dictionary.");
+            auto dictionary=root.getKey("/FDF");
+            if (!dictionary.isDictionary())
+                fail(ErrorCode::malformedPdf,"FDF root does not contain an FDF dictionary.");
+            auto annotations=dictionary.getKey("/Annots");
+            if (annotations.isNull()) return result;
+            if (!annotations.isArray() || std::size_t(annotations.getArrayNItems())>limits.maximumObjects)
+                fail(ErrorCode::invalidInput,"FDF annotation collection is invalid or excessive.");
+            for (int i=0;i<annotations.getArrayNItems();++i) {
+                auto note=annotations.getArrayItem(i);
+                if (!note.isDictionary()) fail(ErrorCode::malformedPdf,"FDF annotation is not a dictionary.");
+                if (!note.getKey("/Subtype").isNameAndEquals("/Text")) continue;
+                long long page{};
+                if (!note.getKey("/Page").getValueAsInt(page) || page<0 ||
+                    static_cast<unsigned long long>(page)>=limits.maximumPages)
+                    fail(ErrorCode::invalidInput,"FDF note page is invalid or exceeds the configured limit.");
+                appendTextNote(result,note,static_cast<std::size_t>(page),limits,totalText);
+            }
+            return result;
+        }
+        auto pages=QPDFPageDocumentHelper(q).getAllPages();
+        if (pages.size()>limits.maximumPages) fail(ErrorCode::invalidInput,"PDF page count exceeds the configured limit.");
+        result.pages.reserve(pages.size());
+        for (std::size_t i=0;i<pages.size();++i) {
+            auto &page=pages[i];const auto crop=rectangle(page.getCropBox());
+            if (!crop) fail(ErrorCode::malformedPdf,"A PDF page has an invalid crop box.");
+            NoteSourcePage info{*crop,rotation(page.getAttribute("/Rotate",false)),1.0};
+            const auto unit=page.getObjectHandle().getKey("/UserUnit");
+            if (!unit.isNull() && (!unit.getValueAsNumber(info.userUnit) || !std::isfinite(info.userUnit) || info.userUnit<=0))
+                fail(ErrorCode::malformedPdf,"A PDF page has an invalid user unit.");
+            result.pages.push_back(info);
+            auto annotations=page.getAnnotations();
+            if (annotations.size()>limits.maximumObjects) fail(ErrorCode::invalidInput,"PDF annotations exceed the configured limit.");
+            for (auto annotation:annotations) appendTextNote(result,annotation.getObjectHandle(),i,limits,totalText);
+        }
+        return result;
+    });
+}
 
 struct Document::Impl { Bytes bytes; Snapshot state; };
 Document::Document(std::unique_ptr<Impl> impl) noexcept:impl_(std::move(impl)){}

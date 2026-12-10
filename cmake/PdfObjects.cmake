@@ -31,7 +31,8 @@ foreach(_index RANGE 0 ${_pdf_dependency_last})
 endforeach()
 include("${CMAKE_CURRENT_LIST_DIR}/PdfObjectDependencies.cmake")
 
-add_library(iiGeneralDocumentPdf SHARED src/Pdf/Objects.cpp src/Pdf/Objects.h)
+add_library(iiGeneralDocumentPdf SHARED src/Pdf/Objects.cpp src/Pdf/Objects.h
+    src/Pdf/PythonBridge.cpp src/Pdf/PythonBridge.h)
 add_library(iiGeneralDocument::Pdf ALIAS iiGeneralDocumentPdf)
 set_target_properties(iiGeneralDocumentPdf PROPERTIES
     EXPORT_NAME Pdf CXX_EXTENSIONS OFF AUTOMOC OFF
@@ -49,7 +50,7 @@ target_include_directories(iiGeneralDocumentPdf
            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(iiGeneralDocumentPdf PRIVATE
-    iiGeneralDocumentPdfQpdf iiGeneralDocumentPdfJpeg iiGeneralDocumentPdfZlib)
+    iiSDKCore::Runtime iiGeneralDocumentPdfQpdf iiGeneralDocumentPdfJpeg iiGeneralDocumentPdfZlib)
 if(APPLE)
     target_link_directories(iiGeneralDocumentPdf PRIVATE "${IIGENERALDOCUMENT_PDF_DEP_PREFIX}/lib")
     foreach(_archive IN ITEMS qpdf jpeg z)
@@ -57,7 +58,13 @@ if(APPLE)
             "LINKER:-hidden-l${_archive}")
     endforeach()
 elseif(UNIX)
-    target_link_options(iiGeneralDocumentPdf PRIVATE "LINKER:--exclude-libs,ALL")
+    # Limit the public ELF ABI without relying on --exclude-libs, which is not
+    # implemented by every supported cross linker. The map admits the PDF
+    # namespace and its C bridge while keeping pinned codec symbols private.
+    target_link_options(iiGeneralDocumentPdf PRIVATE
+        "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cmake/PdfExports.map")
+    set_property(TARGET iiGeneralDocumentPdf APPEND PROPERTY LINK_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/PdfExports.map")
 endif()
 if(MSVC)
     target_compile_options(iiGeneralDocumentPdf PRIVATE /W4)
@@ -77,6 +84,8 @@ install(TARGETS iiGeneralDocumentPdf EXPORT iiGeneralDocumentPdfTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES src/Pdf/Objects.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiGeneralDocument/Pdf)
+install(FILES src/Pdf/PythonBridge.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiGeneralDocument/Pdf)
+install(FILES src/Python/iigeneraldocument_pdf.py DESTINATION ${CMAKE_INSTALL_DATADIR}/iiGeneralDocument/python)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/generated-pdf/iiGeneralDocument/PdfExport.h"
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiGeneralDocument)
 install(EXPORT iiGeneralDocumentPdfTargets FILE iiGeneralDocumentPdfTargets.cmake
@@ -84,6 +93,7 @@ install(EXPORT iiGeneralDocumentPdfTargets FILE iiGeneralDocumentPdfTargets.cmak
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/cmake/QtBoundary.cmake"
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/iiGeneralDocument)
 install(DIRECTORY third_party/licenses/ DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/iiGeneralDocument/pdf)
+install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/iiGeneralDocument)
 install(FILES third_party/dependencies.json
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/iiGeneralDocument/pdf)
 if(IIGENERALDOCUMENT_PDF_ONLY)
@@ -99,6 +109,16 @@ if(IIGENERALDOCUMENT_PDF_ONLY)
         DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/iiGeneralDocument)
 endif()
 if(BUILD_TESTING)
+    add_executable(iiGeneralDocumentPdfTextNotesTest tests/PdfTextNotesTest.cpp)
+    target_link_libraries(iiGeneralDocumentPdfTextNotesTest PRIVATE iiGeneralDocument::Pdf)
+    add_test(NAME iiGeneralDocument.PdfTextNotes COMMAND iiGeneralDocumentPdfTextNotesTest)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME iiGeneralDocument.PdfTextNotesPython COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/PdfTextNotesPythonTest.py"
+            "$<TARGET_FILE:iiGeneralDocumentPdf>" "${CMAKE_CURRENT_SOURCE_DIR}/src/Python"
+            "${CMAKE_CURRENT_SOURCE_DIR}/resources")
+    endif()
     add_executable(iiGeneralDocumentPdfObjectsTest tests/PdfObjectsTest.cpp)
     target_link_libraries(iiGeneralDocumentPdfObjectsTest PRIVATE iiGeneralDocument::Pdf)
     add_executable(iiGeneralDocumentPdfObjectBoundariesTest tests/PdfObjectBoundariesTest.cpp)

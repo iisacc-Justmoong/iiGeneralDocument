@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/API.md",
-    "sha256": "23bb57565c727f580af6dd46e569063911059d6525fe86479dc8255a71d4aa7c",
-    "bytes": 13375,
-    "line_count": 167,
+    "sha256": "03cd4e5a902c4e73c599d0a32b6c9271a0789eb42a67e87912d0d9ce53ebf17f",
+    "bytes": 14203,
+    "line_count": 169,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -719,11 +719,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000093",
       "kind": "paragraph",
       "start_line": 138,
       "end_line": 138,
-      "raw": "기존 터미널 AcroForm 필드는 이름, 유형, 값, 플래그, 선택지 및 출처 동일성을 노출합니다. 값이 QPDF 를 지원할 때 텍스트와 선택지 출력이 재생성됩니다. ASCII 가 아닌 값은 정통 필드 값을 업데이트하고 경고가 생성되며, QPDF 는 그 출력을 신뢰할 수 있게 합성할 수 없습니다. 새로운 AcroForm /위젯 계층 구조를 만드는 것은 버전 0.1밖입니다.\n"
+      "raw": "PDF 전용 `ii::document::pdf::readTextNotes`는 호출자가 제공한 PDF 또는 FDF 바이트에서 `/Text` 주석과 페이지 기하를 소유된 결과로 읽는다. `TextNoteLimits`로 입력 바이트, 객체, 페이지, 메모 수와 전체 UTF-8 바이트를 제한한다. 결과의 페이지 인덱스와 사각형은 원본 PDF 좌표이며 앱이 문서 좌표 변환을 담당한다. 암호화된 입력과 증분 FDF, 간접 스트림 길이의 FDF는 거부하고 FDF 외부 파일 참조는 열지 않는다. C ABI의 `iig_pdf_text_notes_*`와 Python `iigeneraldocument_pdf.read_text_notes(data, library=..., limits=...)`도 같은 분리 결과를 제공하며 Python 호출자는 사용할 SDK 라이브러리 경로를 명시한다. 상세 범위는 [PDF 연산 계약](ACROBAT_ABSORPTION.md)을 따른다.\n",
+      "id": "b000093"
     },
     {
       "id": "b000094",
@@ -737,7 +737,7 @@
       "kind": "paragraph",
       "start_line": 140,
       "end_line": 140,
-      "raw": "텍스트 및 선택 값에는 `FormField::setUtf8Value()`를 사용하십시오. 작성자는 이를 PDF Unicode 문자열로 인코딩합니다. `setValue()`는 버튼 이름 및 기타 하위 수준 PDF 값에 계속 사용할 수 있습니다.\n"
+      "raw": "기존 터미널 AcroForm 필드는 이름, 유형, 값, 플래그, 선택지 및 출처 동일성을 노출합니다. 값이 QPDF 를 지원할 때 텍스트와 선택지 출력이 재생성됩니다. ASCII 가 아닌 값은 정통 필드 값을 업데이트하고 경고가 생성되며, QPDF 는 그 출력을 신뢰할 수 있게 합성할 수 없습니다. 새로운 AcroForm /위젯 계층 구조를 만드는 것은 버전 0.1밖입니다.\n"
     },
     {
       "id": "b000096",
@@ -748,10 +748,10 @@
     },
     {
       "id": "b000097",
-      "kind": "html",
+      "kind": "paragraph",
       "start_line": 142,
       "end_line": 142,
-      "raw": "<a id=\"results-and-diagnostics\"></a>\n"
+      "raw": "텍스트 및 선택 값에는 `FormField::setUtf8Value()`를 사용하십시오. 작성자는 이를 PDF Unicode 문자열로 인코딩합니다. `setValue()`는 버튼 이름 및 기타 하위 수준 PDF 값에 계속 사용할 수 있습니다.\n"
     },
     {
       "id": "b000098",
@@ -762,12 +762,10 @@
     },
     {
       "id": "b000099",
-      "kind": "heading",
+      "kind": "html",
       "start_line": 144,
       "end_line": 144,
-      "raw": "## 결과 및 진단\n",
-      "level": 2,
-      "title": "결과 및 진단"
+      "raw": "<a id=\"results-and-diagnostics\"></a>\n"
     },
     {
       "id": "b000100",
@@ -778,10 +776,12 @@
     },
     {
       "id": "b000101",
-      "kind": "paragraph",
+      "kind": "heading",
       "start_line": 146,
       "end_line": 146,
-      "raw": "독자와 작성자는 `ReadResult` 및 `WriteResult`를 반환합니다. 출력을 사용하거나 전달하기 전에 `hasErrors()`를 확인하십시오. 치명적이지 않은 수리, 모양 및 쓰기 후 경고는 안정적인 코드 및 컨텍스트 문자열과 함께 `diagnostics`에 남아 있습니다.\n"
+      "raw": "## 결과 및 진단\n",
+      "level": 2,
+      "title": "결과 및 진단"
     },
     {
       "id": "b000102",
@@ -792,12 +792,10 @@
     },
     {
       "id": "b000103",
-      "kind": "heading",
+      "kind": "paragraph",
       "start_line": 148,
       "end_line": 148,
-      "raw": "## PDF document-operation objects (0.3)\n",
-      "level": 2,
-      "title": "PDF document-operation objects (0.3)"
+      "raw": "독자와 작성자는 `ReadResult` 및 `WriteResult`를 반환합니다. 출력을 사용하거나 전달하기 전에 `hasErrors()`를 확인하십시오. 치명적이지 않은 수리, 모양 및 쓰기 후 경고는 안정적인 코드 및 컨텍스트 문자열과 함께 `diagnostics`에 남아 있습니다.\n"
     },
     {
       "id": "b000104",
@@ -808,39 +806,62 @@
     },
     {
       "id": "b000105",
-      "kind": "paragraph",
+      "kind": "heading",
       "start_line": 150,
-      "end_line": 157,
-      "raw": "The [Acrobat absorption contract](ACROBAT_ABSORPTION.md) maps each operation to its\nSDK owner and gives the Qt-free component consumption example. `DocumentEditor`\nadds ordered/repeated extraction, multi-document page selection/merge, relative\nrotation batches, Unicode text notes, existing text-field updates, and metadata\nbatches. `Document` adds metadata removal, readonly attachment summaries and an\nXFA flag. `Page` adds effective CropBox/UserUnit and `Annotation` adds author.\n`PdfDocumentReader::readBytes` and `PdfDocumentWriter::writeBytes` avoid filesystem\nround trips while preserving the existing path-based provider boundary.\n"
+      "end_line": 150,
+      "raw": "## PDF document-operation objects (0.3)\n",
+      "level": 2,
+      "title": "PDF document-operation objects (0.3)"
     },
     {
       "id": "b000106",
       "kind": "blank",
-      "start_line": 158,
-      "end_line": 159,
-      "raw": "\n\n"
+      "start_line": 151,
+      "end_line": 151,
+      "raw": "\n"
     },
     {
       "id": "b000107",
-      "kind": "heading",
-      "start_line": 160,
-      "end_line": 160,
-      "raw": "## Native dependency migration (0.4)\n",
-      "level": 2,
-      "title": "Native dependency migration (0.4)"
+      "kind": "paragraph",
+      "start_line": 152,
+      "end_line": 159,
+      "raw": "The [Acrobat absorption contract](ACROBAT_ABSORPTION.md) maps each operation to its\nSDK owner and gives the Qt-free component consumption example. `DocumentEditor`\nadds ordered/repeated extraction, multi-document page selection/merge, relative\nrotation batches, Unicode text notes, existing text-field updates, and metadata\nbatches. `Document` adds metadata removal, readonly attachment summaries and an\nXFA flag. `Page` adds effective CropBox/UserUnit and `Annotation` adds author.\n`PdfDocumentReader::readBytes` and `PdfDocumentWriter::writeBytes` avoid filesystem\nround trips while preserving the existing path-based provider boundary.\n"
     },
     {
       "id": "b000108",
+      "kind": "blank",
+      "start_line": 160,
+      "end_line": 160,
+      "raw": "\n"
+    },
+    {
+      "id": "b000109",
       "kind": "blank",
       "start_line": 161,
       "end_line": 161,
       "raw": "\n"
     },
     {
-      "id": "b000109",
-      "kind": "paragraph",
+      "id": "b000110",
+      "kind": "heading",
       "start_line": 162,
-      "end_line": 167,
+      "end_line": 162,
+      "raw": "## Native dependency migration (0.4)\n",
+      "level": 2,
+      "title": "Native dependency migration (0.4)"
+    },
+    {
+      "id": "b000111",
+      "kind": "blank",
+      "start_line": 163,
+      "end_line": 163,
+      "raw": "\n"
+    },
+    {
+      "id": "b000112",
+      "kind": "paragraph",
+      "start_line": 164,
+      "end_line": 169,
       "raw": "The complete module now uses C++23 standard types and open-source backends.\nThe full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml\nand persistence uses nlohmann/json. The markup algorithms retain the first-party\nrange/typed-attribute semantics described above. See [migration details](QT_REMOVAL.md)\nfor byte-string API changes, ABI compatibility, prior-file verification and the\nThinking Space schema-2 byte-diff encoding.\n"
     }
   ],
@@ -918,28 +939,28 @@
       "start_line": 134
     },
     {
-      "block_id": "b000099",
+      "block_id": "b000101",
       "parent_id": "b000001",
       "level": 2,
       "title": "결과 및 진단",
       "anchor": "결과-및-진단",
-      "start_line": 144
+      "start_line": 146
     },
     {
-      "block_id": "b000103",
+      "block_id": "b000105",
       "parent_id": "b000001",
       "level": 2,
       "title": "PDF document-operation objects (0.3)",
       "anchor": "pdf-document-operation-objects-03",
-      "start_line": 148
+      "start_line": 150
     },
     {
-      "block_id": "b000107",
+      "block_id": "b000110",
       "parent_id": "b000001",
       "level": 2,
       "title": "Native dependency migration (0.4)",
       "anchor": "native-dependency-migration-04",
-      "start_line": 160
+      "start_line": 162
     }
   ],
   "indexes": {
@@ -952,8 +973,15 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000109",
-        "line": 163,
+        "block_id": "b000085",
+        "line": 130,
+        "text": "필터링되지 않은 8비트 `/DeviceRGB` 페이로드는 정확히 `width * height * 3` 바이트를 포함해야 합니다. 인코딩된 데이터는 `/DCTDecode`와 같은 필터를 지정할 수 있습니다. 바이트는 이미 선언된 필터와 일치해야 합니다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000112",
+        "line": 165,
         "text": "The full document package requires the Qt-free `iiXmlMarkup` component; the standalone PDF component does not. Neither Qt nor the legacy Qt-based iiXml/iiHtmlBlock packages are required. Author/file APIs use `iiFileProvider::Native`; Word XML uses pugixml",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -962,24 +990,31 @@
     "commands": [],
     "links": [
       {
-        "block_id": "b000105",
+        "block_id": "b000093",
+        "label": "PDF 연산 계약",
+        "target": "ACROBAT_ABSORPTION.md",
+        "kind": "relative",
+        "line": 138
+      },
+      {
+        "block_id": "b000107",
         "label": "Acrobat absorption contract",
         "target": "ACROBAT_ABSORPTION.md",
         "kind": "relative",
-        "line": 150
+        "line": 152
       },
       {
-        "block_id": "b000109",
+        "block_id": "b000112",
         "label": "migration details",
         "target": "QT_REMOVAL.md",
         "kind": "relative",
-        "line": 165
+        "line": 167
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

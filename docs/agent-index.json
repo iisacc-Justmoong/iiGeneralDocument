@@ -35,14 +35,14 @@
       "document_id": "urn:iisacc:document:b47203c412a077294b963a004cadc4ba55d6a7849646b3b90bcc8c8aa07eb57b",
       "source": "docs/ACROBAT_ABSORPTION.md",
       "agent_json": "docs/ACROBAT_ABSORPTION.agent.json",
-      "source_sha256": "1740697f6281069fd6516f533a9b64e3dfd97363f4440206d46f58216a15b5fb",
+      "source_sha256": "d3b157ddd80b1d3f0a07742c2617fd03ac1562490542f8e41dbe20eeec1e83c8",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:7908aebdc0939a2e75b2dc7f64a6e98cb7e86355ea35dcc16e06b0ffed93f963",
       "source": "docs/API.md",
       "agent_json": "docs/API.agent.json",
-      "source_sha256": "23bb57565c727f580af6dd46e569063911059d6525fe86479dc8255a71d4aa7c",
+      "source_sha256": "03cd4e5a902c4e73c599d0a32b6c9271a0789eb42a67e87912d0d9ce53ebf17f",
       "role": "reference"
     },
     {

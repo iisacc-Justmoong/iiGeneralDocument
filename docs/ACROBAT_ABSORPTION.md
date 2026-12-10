@@ -14,6 +14,7 @@ using QPDF, not recovered Adobe source code or a claim of full Acrobat parity.
 - Operation: Relative batch rotation; Existing document model: `DocumentEditor::rotatePages()`; Qt-free PDF component: `pdf::Editor::rotatePages()`
 - Operation: Info metadata updates/removals; Existing document model: `setMetadataBatch()`, `Document::removeMetadata()`; Qt-free PDF component: `pdf::Editor::setMetadata()`
 - Operation: Unicode text notes; Existing document model: `addTextNote()`, `Annotation::contents()/author()/rect()`; Qt-free PDF component: `pdf::Editor::addTextNote()`
+- Operation: bounded PDF/FDF text-note extraction; Qt-free PDF component: `pdf::readTextNotes()` and the `iig_pdf_text_notes_*` C ABI; Python: `iigeneraldocument_pdf.read_text_notes()`
 - Operation: Existing text-field values; Existing document model: `setTextField()`, `FormField::utf8Value()/maximumLength()`; Qt-free PDF component: `pdf::Editor::setTextField()`
 
 All page indices are **zero based**, matching the existing SDK model. Extraction
@@ -70,15 +71,26 @@ aggregate edits do not create a revision.
 Authored implementation and public interfaces use C++23. The `Pdf` CMake
 component exposes only standard types and embeds pinned static OSS archives:
 QPDF 12.3.2, zlib 1.3.1 and libjpeg-turbo 3.2.0. Archive and preserved license SHA-256 values and full
-licenses are in `third_party/`. Builds of this component need no network, Qt,
+licenses are in `third_party/`. The component links `iiSDKCore::Runtime` as its
+common SDK foundation. Builds of this component need no network, Qt,
 iiFileProvider, iiXml, iiHtmlBlock, Adobe runtime or commercial SDK. QPDF C++
 translation units use C++23; upstream C compression/JPEG/crypto files are built
 unchanged as their original open-source libraries.
 
 ```cmake
-find_package(iiGeneralDocument 0.4 CONFIG REQUIRED COMPONENTS Pdf)
+find_package(iiGeneralDocument 0.5 CONFIG REQUIRED COMPONENTS Pdf)
 target_link_libraries(application PRIVATE iiGeneralDocument::Pdf)
 ```
+
+Since 0.5, `readTextNotes` reads caller-owned bytes without opening files or
+following FDF file references. It returns detached text, author, optional icon
+color and PDF-space rectangles, with CropBox, rotation and UserUnit for PDF
+pages. The caller chooses placement and synchronizes publication. The default
+limits are 64 MiB of input, 1,048,576 objects, 65,536 pages, 65,536 notes and
+64 MiB of decoded text; individual text fields are limited to 1 MiB. Encrypted
+input, incremental FDF and FDF streams with indirect lengths are rejected.
+This is a bounded extraction API, not a complete FDF editor. The Python bridge
+requires an explicit native library path and resolves symlinks before loading.
 
 ```cpp
 #include <iiGeneralDocument/Pdf/Objects.h>

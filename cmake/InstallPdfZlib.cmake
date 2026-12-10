@@ -1,8 +1,15 @@
 file(MAKE_DIRECTORY "${DESTINATION}/include" "${DESTINATION}/lib")
-if(WIN32)
+if(EXISTS "${BINARY_DIR}/zlibstatic.lib")
   file(COPY "${BINARY_DIR}/zlibstatic.lib" DESTINATION "${DESTINATION}/lib")
   file(RENAME "${DESTINATION}/lib/zlibstatic.lib" "${DESTINATION}/lib/z.lib")
-else()
+elseif(EXISTS "${BINARY_DIR}/libzlibstatic.a")
+  # Script mode runs on the build host. A MinGW target built on macOS/Linux
+  # still names its static archive zlibstatic rather than the Unix z target.
+  file(COPY "${BINARY_DIR}/libzlibstatic.a" DESTINATION "${DESTINATION}/lib")
+  file(RENAME "${DESTINATION}/lib/libzlibstatic.a" "${DESTINATION}/lib/libz.a")
+elseif(EXISTS "${BINARY_DIR}/libz.a")
   file(COPY "${BINARY_DIR}/libz.a" DESTINATION "${DESTINATION}/lib")
+else()
+  message(FATAL_ERROR "The target zlib static archive was not produced")
 endif()
 file(COPY "${SOURCE_DIR}/zlib.h" "${BINARY_DIR}/zconf.h" DESTINATION "${DESTINATION}/include")
